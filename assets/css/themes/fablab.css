@@ -730,3 +730,120 @@ a {
 * {
     scrollbar-color: var(--flj-navy-300) transparent;
 }
+
+/* ------------------------------------------------------------------ */
+/* Correções de contraste                                             */
+/* ------------------------------------------------------------------ */
+
+/* Cabeçalho das tabelas: o CSS do DataTables
+   (table.table.dataTable > :not(caption) > * > *) é mais específico que a
+   regra acima e repinta o fundo com --bs-table-bg (papel), deixando o
+   texto branco invisível. Trocar a variável na própria célula resolve. */
+.table > thead > tr > th,
+table.table.dataTable > thead > tr > th {
+    --bs-table-bg: var(--flj-navy-800);
+    --bs-table-color: #fff;
+    --bs-table-accent-bg: transparent;
+    background-color: var(--flj-navy-800);
+    color: #fff;
+}
+
+/* Amarelo com texto branco ou amarelo sobre fundo claro: ilegível. */
+.badge.bg-warning,
+.text-bg-warning {
+    color: var(--flj-navy-900) !important;
+}
+
+[data-bs-theme=light] .text-warning,
+:root:not([data-bs-theme=dark]) .text-warning {
+    color: #9a6f00 !important;
+}
+
+[data-bs-theme=light] .btn-outline-warning,
+:root:not([data-bs-theme=dark]) .btn-outline-warning {
+    --bs-btn-color: #8a6400;
+    --bs-btn-border-color: var(--flj-yellow-500);
+    --bs-btn-hover-color: var(--flj-navy-900);
+    --bs-btn-hover-bg: var(--flj-yellow-500);
+    --bs-btn-hover-border-color: var(--flj-yellow-500);
+    --bs-btn-active-color: var(--flj-navy-900);
+    --bs-btn-active-bg: var(--flj-yellow-500);
+}
+
+/* Modo escuro: textos secundários herdavam o cinza-azulado do modo claro. */
+[data-bs-theme=dark] {
+    --bs-secondary-color: rgba(223, 229, 232, .75);
+    --bs-secondary-color-rgb: 223, 229, 232;
+    --bs-tertiary-color: rgba(223, 229, 232, .5);
+    --bs-tertiary-color-rgb: 223, 229, 232;
+
+    /* "subtle" também vazava do modo claro (fundo quase branco). */
+    --bs-primary-text-emphasis: #ffd2c0;
+    --bs-primary-bg-subtle: rgba(255, 90, 31, .16);
+    --bs-primary-border-subtle: var(--flj-laser-600);
+    --bs-success-bg-subtle: rgba(31, 122, 77, .22);
+    --bs-warning-bg-subtle: rgba(242, 183, 5, .16);
+    --bs-danger-bg-subtle: rgba(198, 40, 40, .22);
+    --bs-info-bg-subtle: rgba(29, 95, 209, .22);
+    --bs-light: var(--flj-navy-700);
+    --bs-light-rgb: 26, 62, 78;
+}
+
+[data-bs-theme=dark] .text-muted,
+[data-bs-theme=dark] .form-text {
+    color: rgba(223, 229, 232, .75) !important;
+}
+
+/* Modo escuro: linhas coloridas de tabela (lote vencido, favorito...)
+   ficavam claras com link laranja por cima. */
+[data-bs-theme=dark] .table-light,
+[data-bs-theme=dark] .table-secondary {
+    --bs-table-bg: var(--flj-navy-700);
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: var(--flj-navy-700);
+    --bs-table-striped-color: #fff;
+}
+[data-bs-theme=dark] .table-info {
+    --bs-table-bg: #163a6b;
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: #163a6b;
+    --bs-table-striped-color: #fff;
+}
+[data-bs-theme=dark] .table-warning {
+    --bs-table-bg: #4d3c05;
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: #4d3c05;
+    --bs-table-striped-color: #fff;
+}
+[data-bs-theme=dark] .table-danger {
+    --bs-table-bg: #4f1a1a;
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: #4f1a1a;
+    --bs-table-striped-color: #fff;
+}
+[data-bs-theme=dark] .table-success {
+    --bs-table-bg: #123f2a;
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: #123f2a;
+    --bs-table-striped-color: #fff;
+}
+
+/* Modo escuro: badge cinza e cores de status escuras demais. */
+[data-bs-theme=dark] .badge.bg-secondary,
+[data-bs-theme=dark] .text-bg-secondary {
+    background-color: var(--flj-navy-600) !important;
+    color: #fff !important;
+}
+[data-bs-theme=dark] .text-danger { color: #ef7b7b !important; }
+[data-bs-theme=dark] .text-success { color: #6fd19f !important; }
+[data-bs-theme=dark] .btn-outline-success {
+    --bs-btn-color: #6fd19f;
+    --bs-btn-border-color: #3fa774;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--flj-green-600);
+    --bs-btn-hover-border-color: var(--flj-green-600);
+}
+[data-bs-theme=dark] .btn-outline-danger {
+    --bs-btn-color: #ef7b7b;
+    --bs-btn-border-color: #d65050;
+}
