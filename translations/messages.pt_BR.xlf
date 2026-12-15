@@ -17462,6 +17462,18 @@ Servidor de autenticação da API da Buerklin:
         <target>Imagem da peça</target>
       </segment>
     </unit>
+    <unit id="kqnr7a1" name="kiosk.location.not_registered">
+      <segment state="translated">
+        <source>kiosk.location.not_registered</source>
+        <target>Gaveta ainda não cadastrada</target>
+      </segment>
+    </unit>
+    <unit id="kqpt3b2" name="kiosk.params.title">
+      <segment state="translated">
+        <source>kiosk.params.title</source>
+        <target>Especificações</target>
+      </segment>
+    </unit>
     <unit id="kqef5d1" name="kiosk.keyboard.close">
       <segment state="translated">
         <source>kiosk.keyboard.close</source>

@@ -1,0 +1,10 @@
+# Bigger picture for the touch kiosk part page (/quiosque/peca/{id}).
+# Kept in its own file so config/packages/liip_imagine.yaml stays as upstream ships it.
+liip_imagine:
+    filter_sets:
+        kiosk_lg:
+            quality: 90
+            filters:
+                thumbnail:
+                    size: [640, 640]
+                    mode: inset
