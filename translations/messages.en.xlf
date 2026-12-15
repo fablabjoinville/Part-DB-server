@@ -17486,5 +17486,47 @@ Buerklin-API Authentication server:
         <target>Delete</target>
       </segment>
     </unit>
+    <unit id="kq25592" name="kiosk.withdraw.submit">
+      <segment state="translated">
+        <source>kiosk.withdraw.submit</source>
+        <target>I TOOK IT</target>
+      </segment>
+    </unit>
+    <unit id="kqcb5c9" name="kiosk.withdraw.amount">
+      <segment state="translated">
+        <source>kiosk.withdraw.amount</source>
+        <target>Amount</target>
+      </segment>
+    </unit>
+    <unit id="kq228a4" name="kiosk.withdraw.less">
+      <segment state="translated">
+        <source>kiosk.withdraw.less</source>
+        <target>One less</target>
+      </segment>
+    </unit>
+    <unit id="kqe0a93" name="kiosk.withdraw.more">
+      <segment state="translated">
+        <source>kiosk.withdraw.more</source>
+        <target>One more</target>
+      </segment>
+    </unit>
+    <unit id="kq1a87a" name="kiosk.withdraw.choose_lot">
+      <segment state="translated">
+        <source>kiosk.withdraw.choose_lot</source>
+        <target>Which drawer are you taking it from?</target>
+      </segment>
+    </unit>
+    <unit id="kq4cc10" name="kiosk.withdraw.success">
+      <segment state="translated">
+        <source>kiosk.withdraw.success</source>
+        <target>Withdrawal recorded</target>
+      </segment>
+    </unit>
+    <unit id="kqc3be1" name="kiosk.withdraw.error">
+      <segment state="translated">
+        <source>kiosk.withdraw.error</source>
+        <target>Withdrawal not recorded. Check the amount and try again.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -17486,5 +17486,47 @@ Servidor de autenticação da API da Buerklin:
         <target>Apagar</target>
       </segment>
     </unit>
+    <unit id="kq25592" name="kiosk.withdraw.submit">
+      <segment state="translated">
+        <source>kiosk.withdraw.submit</source>
+        <target>PEGUEI</target>
+      </segment>
+    </unit>
+    <unit id="kqcb5c9" name="kiosk.withdraw.amount">
+      <segment state="translated">
+        <source>kiosk.withdraw.amount</source>
+        <target>Quantidade</target>
+      </segment>
+    </unit>
+    <unit id="kq228a4" name="kiosk.withdraw.less">
+      <segment state="translated">
+        <source>kiosk.withdraw.less</source>
+        <target>Um a menos</target>
+      </segment>
+    </unit>
+    <unit id="kqe0a93" name="kiosk.withdraw.more">
+      <segment state="translated">
+        <source>kiosk.withdraw.more</source>
+        <target>Um a mais</target>
+      </segment>
+    </unit>
+    <unit id="kq1a87a" name="kiosk.withdraw.choose_lot">
+      <segment state="translated">
+        <source>kiosk.withdraw.choose_lot</source>
+        <target>De qual gaveta você vai pegar?</target>
+      </segment>
+    </unit>
+    <unit id="kq4cc10" name="kiosk.withdraw.success">
+      <segment state="translated">
+        <source>kiosk.withdraw.success</source>
+        <target>Retirada registrada</target>
+      </segment>
+    </unit>
+    <unit id="kqc3be1" name="kiosk.withdraw.error">
+      <segment state="translated">
+        <source>kiosk.withdraw.error</source>
+        <target>Retirada não registrada. Confira a quantidade e tente de novo.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -22,7 +22,7 @@
 <body class="kiosk" data-turbo="false"
       data-controller="kiosk--idle kiosk--keyboard"
       data-kiosk--idle-home-url-value="{{ path('kiosk_home') }}"
-      data-kiosk--idle-timeout-value="60000"
+      data-kiosk--idle-timeout-value="{{ idle_timeout ?? 60000 }}"
       data-kiosk--idle-is-home-value="{{ app.request.attributes.get('_route') == 'kiosk_home' ? 'true' : 'false' }}"
       data-action="pointerdown@window->kiosk--idle#reset keydown@window->kiosk--idle#reset kiosk--idle:expired->kiosk--keyboard#close">
 

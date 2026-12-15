@@ -430,3 +430,105 @@ body.kiosk-keyboard-open .kiosk-main {
         grid-row: 1 / 3;
     }
 }
+
+/* ---------- withdraw (PEGUEI) ---------- */
+
+.kiosk-withdraw {
+    margin-top: var(--kiosk-gap);
+}
+
+.kiosk-withdraw-lots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 var(--kiosk-gap);
+    padding: 0;
+    border: 0;
+}
+
+.kiosk-withdraw-lots legend {
+    margin-bottom: .4em;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.kiosk-withdraw-lot {
+    font-family: var(--flj-font-mono, monospace);
+    font-size: 1.2em;
+}
+
+/* The radio button itself is hidden: the whole label is the touch target */
+.kiosk-withdraw-lot input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kiosk-withdraw-lot:has(input:checked) {
+    background: var(--flj-yellow-500, #f2b705);
+    box-shadow: var(--flj-shadow-sm);
+}
+
+.kiosk-withdraw-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.kiosk-stepper-btn {
+    min-width: calc(var(--kiosk-touch) * 1.3);
+    min-height: calc(var(--kiosk-touch) * 1.3);
+    font-size: 1.4em;
+}
+
+.kiosk-stepper-value {
+    width: 3.5em;
+    min-height: calc(var(--kiosk-touch) * 1.3);
+    border: 2px solid var(--flj-navy-800, #082c3b);
+    border-radius: 6px;
+    font-family: var(--flj-font-mono, monospace);
+    font-size: 1.8em;
+    font-weight: 700;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+.kiosk-stepper-value::-webkit-inner-spin-button,
+.kiosk-stepper-value::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.kiosk-withdraw-submit {
+    min-height: calc(var(--kiosk-touch) * 1.3);
+    padding: 0 1.6em;
+    font-size: 1.5em;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.kiosk-btn:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.kiosk-withdraw-success,
+.kiosk-withdraw-error {
+    margin: var(--kiosk-gap) 0 0;
+    padding: .8em 1em;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.kiosk-withdraw-success {
+    background: var(--flj-green-600, #1f7a4d);
+    color: #fff;
+    font-size: 2em;
+}
+
+.kiosk-withdraw-error {
+    background: var(--flj-red-600, #c62828);
+    color: #fff;
+    font-size: 1.2em;
+}

@@ -52,7 +52,72 @@
             {% endif %}
 
             {% block withdraw %}
-                {# Task 5: the withdraw form (− / + counter and the PEGUEI button) goes here. #}
+                {% for message in app.flashes('error') %}
+                    <p class="kiosk-withdraw-error" role="alert" data-kiosk-withdraw-error>
+                        <i class="fa-solid fa-triangle-exclamation"></i> {{ message|trans }}
+                    </p>
+                {% endfor %}
+
+                {% if withdraw_done %}
+                    {# The success flash is consumed here: the big message below is the confirmation #}
+                    {% set success_flashes = app.flashes('success') %}
+                    <p class="kiosk-withdraw-success" role="status" data-kiosk-withdraw-success>
+                        <i class="fa-solid fa-circle-check"></i> {% trans %}kiosk.withdraw.success{% endtrans %}
+                    </p>
+                {% elseif withdrawable_lots is not empty %}
+                    {% set single = withdrawable_lots|length == 1 %}
+                    <form class="kiosk-withdraw" method="post" action="{{ path('kiosk_withdraw', {id: part.id}) }}"
+                          data-controller="kiosk--stepper"
+                          data-kiosk--stepper-highlight-token-value="{{ csrf_token('kiosk_highlight') }}"
+                          data-action="submit->kiosk--stepper#submit">
+                        <input type="hidden" name="_token" value="{{ csrf_token('kiosk_withdraw_' ~ part.id) }}">
+
+                        {% if single %}
+                            {% set lot = withdrawable_lots|first %}
+                            <input type="hidden" name="lot" value="{{ lot.id }}"
+                                   data-kiosk--stepper-target="lot" data-max="{{ lot.withdrawableAmount|round(0, 'floor') }}">
+                        {% else %}
+                            <fieldset class="kiosk-withdraw-lots">
+                                <legend>{% trans %}kiosk.withdraw.choose_lot{% endtrans %}</legend>
+                                {% for lot in withdrawable_lots %}
+                                    <label class="kiosk-btn kiosk-withdraw-lot">
+                                        <input type="radio" name="lot" value="{{ lot.id }}" required
+                                               data-kiosk--stepper-target="lot"
+                                               data-max="{{ lot.withdrawableAmount|round(0, 'floor') }}"
+                                               data-highlight-url="{{ path('kiosk_highlight', {id: part.id, lotId: lot.id}) }}"
+                                               data-action="change->kiosk--stepper#choose">
+                                        <i class="fa-solid fa-box-archive"></i>
+                                        {{ lot.storageLocation is not null ? lot.storageLocation.name : 'kiosk.location.none'|trans }}
+                                        <small>({{ lot.withdrawableAmount|round(0, 'floor') }})</small>
+                                    </label>
+                                {% endfor %}
+                            </fieldset>
+                        {% endif %}
+
+                        <div class="kiosk-withdraw-row">
+                            <button type="button" class="kiosk-btn kiosk-stepper-btn"
+                                    aria-label="{% trans %}kiosk.withdraw.less{% endtrans %}"
+                                    data-kiosk--stepper-target="minus"
+                                    data-action="kiosk--stepper#decrement">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <input type="number" name="amount" value="1" min="1" step="1" readonly inputmode="none"
+                                   class="kiosk-stepper-value" aria-label="{% trans %}kiosk.withdraw.amount{% endtrans %}"
+                                   data-kiosk--stepper-target="amount">
+                            <button type="button" class="kiosk-btn kiosk-stepper-btn"
+                                    aria-label="{% trans %}kiosk.withdraw.more{% endtrans %}"
+                                    data-kiosk--stepper-target="plus"
+                                    data-action="kiosk--stepper#increment">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button type="submit" class="kiosk-btn kiosk-btn-accent kiosk-withdraw-submit"
+                                    data-kiosk-withdraw-submit
+                                    data-kiosk--stepper-target="submit">
+                                <i class="fa-solid fa-hand"></i> {% trans %}kiosk.withdraw.submit{% endtrans %}
+                            </button>
+                        </div>
+                    </form>
+                {% endif %}
             {% endblock %}
         </div>
     </article>
