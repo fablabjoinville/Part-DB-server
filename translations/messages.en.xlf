@@ -17528,5 +17528,17 @@ Buerklin-API Authentication server:
         <target>Withdrawal not recorded. Check the amount and try again.</target>
       </segment>
     </unit>
+    <unit id="kqdn001" name="kiosk.denied.title">
+      <segment state="translated">
+        <source>kiosk.denied.title</source>
+        <target>Not available</target>
+      </segment>
+    </unit>
+    <unit id="kqdn002" name="kiosk.denied.text">
+      <segment state="translated">
+        <source>kiosk.denied.text</source>
+        <target>The kiosk is not enabled for this. Please ask the lab staff.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

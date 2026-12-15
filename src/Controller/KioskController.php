@@ -32,6 +32,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
@@ -46,6 +47,9 @@ final class KioskController extends AbstractController
     /** Comment of every stock withdrawal made at the kiosk (shows up in the event log). */
     public const WITHDRAW_COMMENT = 'Retirada no quiosque';
 
+    /** Flash message (translation key) of a failed withdrawal. */
+    private const WITHDRAW_ERROR = 'kiosk.withdraw.error';
+
     /** After a withdrawal, the success screen goes back to the kiosk home after this many milliseconds. */
     private const SUCCESS_IDLE_TIMEOUT_MS = 5000;
 
@@ -59,8 +63,8 @@ final class KioskController extends AbstractController
     #[Route(path: '', name: 'kiosk_home', methods: ['GET'])]
     public function home(): Response
     {
-        $this->denyAccessUnlessGranted('@parts.read');
-        $this->denyAccessUnlessGranted('@categories.read');
+        $this->denyKioskAccessUnlessGranted('@parts.read');
+        $this->denyKioskAccessUnlessGranted('@categories.read');
 
         return $this->render('kiosk/home.html.twig', [
             'categories' => $this->finder->topCategories(),
@@ -70,20 +74,24 @@ final class KioskController extends AbstractController
     #[Route(path: '/categoria/{id}', name: 'kiosk_category', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function category(Category $category): Response
     {
-        $this->denyAccessUnlessGranted('read', $category);
-        $this->denyAccessUnlessGranted('@parts.read');
+        $this->denyKioskAccessUnlessGranted('read', $category);
+        $this->denyKioskAccessUnlessGranted('@parts.read');
+
+        $parts = $this->finder->partsInCategory($category);
 
         return $this->render('kiosk/list.html.twig', [
             'title' => $category->getName(),
-            'parts' => $this->finder->partsInCategory($category),
+            'parts' => $parts,
             'query' => null,
+            // The category may have more parts than the kiosk lists
+            'truncated' => count($parts) >= KioskPartFinder::CATEGORY_LIMIT,
         ]);
     }
 
     #[Route(path: '/busca', name: 'kiosk_search', methods: ['GET'])]
     public function search(Request $request): Response
     {
-        $this->denyAccessUnlessGranted('@parts.read');
+        $this->denyKioskAccessUnlessGranted('@parts.read');
 
         $query = trim($request->query->getString('q'));
 
@@ -97,18 +105,21 @@ final class KioskController extends AbstractController
     #[Route(path: '/peca/{id}', name: 'kiosk_part', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function part(Part $part, Request $request): Response
     {
-        $this->denyAccessUnlessGranted('read', $part);
+        $this->denyKioskAccessUnlessGranted('read', $part);
 
-        // Only queues messages: a WLED that is off never slows the page down
-        $this->wledDispatcher->dispatchForPart($part);
+        $withdrawDone = $request->query->getBoolean('ok');
+
+        // Only queues messages: a WLED that is off never slows the page down.
+        // Coming back from a withdrawal (done or failed), the drawers were already lit when the part was opened.
+        if (!$withdrawDone && !$this->isBackFromWithdraw($request)) {
+            $this->wledDispatcher->dispatchForPart($part);
+        }
 
         $highlightableLots = array_values(array_filter(
             $part->getPartLots()->toArray(),
             fn (PartLot $lot): bool => $lot->getStorageLocation() !== null
                 && $this->wledDispatcher->isHighlightable($lot->getStorageLocation()),
         ));
-
-        $withdrawDone = $request->query->getBoolean('ok');
 
         return $this->render('kiosk/part.html.twig', [
             'part' => $part,
@@ -128,7 +139,7 @@ final class KioskController extends AbstractController
 
         $partUrl = $this->generateUrl('kiosk_part', ['id' => $part->getID()]);
         $fail = function () use ($partUrl): Response {
-            $this->addFlash('error', 'kiosk.withdraw.error');
+            $this->addFlash('error', self::WITHDRAW_ERROR);
 
             return $this->redirect($partUrl);
         };
@@ -181,7 +192,7 @@ final class KioskController extends AbstractController
     #[Route(path: '/peca/{id}/acender/{lotId}', name: 'kiosk_highlight', requirements: ['id' => '\d+', 'lotId' => '\d+'], methods: ['POST'])]
     public function highlight(Part $part, int $lotId, Request $request, EntityManagerInterface $em): JsonResponse
     {
-        $this->denyAccessUnlessGranted('read', $part);
+        $this->denyKioskAccessUnlessGranted('read', $part);
 
         if (!$this->isCsrfTokenValid('kiosk_highlight', $request->request->getString('_token'))) {
             return new JsonResponse(['dispatched' => 0], Response::HTTP_FORBIDDEN);
@@ -198,12 +209,29 @@ final class KioskController extends AbstractController
     /**
      * Like denyAccessUnlessGranted(), but always answers 403: for the anonymous kiosk user, the normal access denied
      * handling would ask for a login (401 / login page), which makes no sense on a touch screen without keyboard.
+     * KioskAccessDeniedSubscriber renders the 403 as a kiosk screen (JSON for the highlight endpoint).
      */
     private function denyKioskAccessUnlessGranted(string $attribute, mixed $subject = null): void
     {
         if (!$this->isGranted($attribute, $subject)) {
             throw new AccessDeniedHttpException();
         }
+    }
+
+    /**
+     * A failed withdrawal redirects back to the part with an error flash message (see withdraw()).
+     */
+    private function isBackFromWithdraw(Request $request): bool
+    {
+        if (!$request->hasSession()) {
+            return false;
+        }
+        $session = $request->getSession();
+        if (!$session instanceof FlashBagAwareSessionInterface) {
+            return false;
+        }
+
+        return in_array(self::WITHDRAW_ERROR, $session->getFlashBag()->peek('error'), true);
     }
 
     /**

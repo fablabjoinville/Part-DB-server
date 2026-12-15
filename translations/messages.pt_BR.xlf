@@ -17528,5 +17528,17 @@ Servidor de autenticação da API da Buerklin:
         <target>Retirada não registrada. Confira a quantidade e tente de novo.</target>
       </segment>
     </unit>
+    <unit id="kqdn001" name="kiosk.denied.title">
+      <segment state="translated">
+        <source>kiosk.denied.title</source>
+        <target>Indisponível</target>
+      </segment>
+    </unit>
+    <unit id="kqdn002" name="kiosk.denied.text">
+      <segment state="translated">
+        <source>kiosk.denied.text</source>
+        <target>O quiosque não está liberado para isso. Peça ajuda à equipe do laboratório.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

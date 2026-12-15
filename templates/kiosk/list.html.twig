@@ -14,7 +14,7 @@
         {% else %}
             {{ 'kiosk.search.results_for'|trans({'%query%': query}) }}
         {% endif %}
-        <span class="kiosk-list-count">({{ parts|length }})</span>
+        <span class="kiosk-list-count">({{ parts|length }}{{ (truncated ?? false) ? '+' }})</span>
     </h1>
 
     {% if parts is empty %}

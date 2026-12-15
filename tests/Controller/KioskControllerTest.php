@@ -20,11 +20,16 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Entity\Attachments\AttachmentType;
+use App\Entity\Attachments\PartAttachment;
 use App\Entity\Parameters\PartParameter;
 use App\Entity\Parts\Category;
 use App\Entity\Parts\Part;
 use App\Entity\Parts\PartLot;
+use App\Entity\Parts\MeasurementUnit;
 use App\Entity\Parts\StorageLocation;
+use App\Entity\UserSystem\User;
+use App\Services\UserSystem\PermissionManager;
 use App\Message\WledHighlightMessage;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
@@ -171,5 +176,116 @@ final class KioskControllerTest extends WebTestCase
         $this->client->request('GET', '/pt_BR/part/'.$this->resistor->getID().'/edit');
 
         $this->assertNotSame(Response::HTTP_OK, $this->client->getResponse()->getStatusCode());
+    }
+
+    private function setAnonymousPermission(string $permission, string $operation, ?bool $value): void
+    {
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $anonymous = $em->find(User::class, User::ID_ANONYMOUS);
+        self::getContainer()->get(PermissionManager::class)->setPermission($anonymous, $permission, $operation, $value);
+        $em->flush();
+    }
+
+    private function addParts(int $count): void
+    {
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $category = $em->getReference(Category::class, $this->category->getID());
+        $unit = (new MeasurementUnit())->setName('Quiosque unidade '.uniqid('', true));
+        $em->persist($unit);
+        for ($i = 0; $i < $count; $i++) {
+            $location = (new StorageLocation())->setName('Gaveta '.uniqid('', true));
+            $em->persist($location);
+            $part = (new Part())->setName('Resistor extra '.uniqid('', true))->setCategory($category);
+            $part->setPartUnit($unit);
+            $param = new PartParameter();
+            $param->setName('Resistência');
+            $param->setValueTypical(1000.0 + $i);
+            $param->setUnit('Ω');
+            $part->addParameter($param);
+            $part->addPartLot((new PartLot())->setStorageLocation($location)->setAmount(10));
+            $part->addPartLot((new PartLot())->setStorageLocation($location)->setAmount(5));
+            $em->persist($part);
+        }
+        $em->flush();
+        // Like in production, every request starts without the parts loaded
+        $em->clear();
+    }
+
+    private function queryCount(string $url): int
+    {
+        // The kernel is not rebooted between requests, so forget the queries of the test setup and earlier requests
+        self::getContainer()->get('doctrine.debug_data_holder')->reset();
+        $this->client->enableProfiler();
+        $this->client->request('GET', $url);
+        $this->assertResponseIsSuccessful();
+
+        $queries = $this->client->getProfile()->getCollector('db')->getQueries()['default'] ?? [];
+
+        return count($queries);
+    }
+
+    public function testListPagesUseABoundedNumberOfQueries(): void
+    {
+        foreach (['/pt_BR/quiosque/categoria/'.$this->category->getID(), '/pt_BR/quiosque/busca?q=Resistor'] as $url) {
+            $this->addParts(3);
+            // Warm-up: the first request of a client also loads things that are cached afterwards
+            $this->queryCount($url);
+            $few = $this->queryCount($url);
+            $this->addParts(15);
+            $many = $this->queryCount($url);
+
+            $this->assertSame($few, $many, 'Queries must not grow with the number of parts on '.$url);
+        }
+    }
+
+    public function testAnonymousWithoutPermissionGets403NotLogin(): void
+    {
+        $this->setAnonymousPermission('parts', 'read', false);
+        $this->setAnonymousPermission('categories', 'read', false);
+
+        foreach (['/pt_BR/quiosque', '/pt_BR/quiosque/peca/'.$this->resistor->getID(), '/pt_BR/quiosque/busca?q=4k7',
+                     '/pt_BR/quiosque/categoria/'.$this->category->getID()] as $url) {
+            $crawler = $this->client->request('GET', $url);
+
+            $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN, $url);
+            $this->assertCount(1, $crawler->filter('body.kiosk [data-kiosk-denied]'), $url);
+            $this->assertCount(0, $crawler->filter('a[href*="login"]'), $url);
+        }
+
+        $lot = $this->resistor->getPartLots()->first();
+        $this->client->request('POST', '/pt_BR/quiosque/peca/'.$this->resistor->getID().'/acender/'.$lot->getID(), ['_token' => 'x']);
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
+        $this->assertSame(['dispatched' => 0], json_decode((string) $this->client->getResponse()->getContent(), true));
+    }
+
+    public function testPartPageAfterWithdrawDoesNotLightTheDrawersAgain(): void
+    {
+        $this->client->request('GET', '/pt_BR/quiosque/peca/'.$this->resistor->getID().'?ok=1');
+
+        $this->assertResponseIsSuccessful();
+        $sent = self::getContainer()->get('messenger.transport.async')->getSent();
+        $messages = array_filter($sent, static fn ($env) => $env->getMessage() instanceof WledHighlightMessage);
+        $this->assertCount(0, $messages);
+    }
+
+    public function testPrivateOrExternalOnlyPictureShowsPlaceholder(): void
+    {
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $type = (new AttachmentType())->setName('Quiosque fotos');
+        $em->persist($type);
+
+        foreach (['secure' => ['%SECURE%/foto.png', null], 'external' => [null, 'https://example.com/foto.png']] as $case => [$internal, $external]) {
+            $picture = (new PartAttachment())->setName('Foto '.$case)->setAttachmentType($type);
+            $picture->setInternalPath($internal);
+            $picture->setExternalPath($external);
+            $this->bare->addAttachment($picture);
+            $this->bare->setMasterPictureAttachment($picture);
+            $em->flush();
+
+            $crawler = $this->client->request('GET', '/pt_BR/quiosque/peca/'.$this->bare->getID());
+
+            $this->assertResponseIsSuccessful();
+            $this->assertStringContainsString('part_placeholder', (string) $crawler->filter('img.kiosk-part-image')->attr('src'), $case);
+        }
     }
 }

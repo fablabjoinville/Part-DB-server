@@ -25,6 +25,9 @@ use App\Entity\Parts\Category;
 use App\Entity\Parts\Part;
 use App\Entity\Parts\PartLot;
 use App\Entity\Parts\StorageLocation;
+use App\Entity\UserSystem\User;
+use App\Message\WledHighlightMessage;
+use App\Services\UserSystem\PermissionManager;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -223,5 +226,36 @@ final class KioskWithdrawTest extends WebTestCase
         $this->assertCount(2, $choices);
         $this->assertStringContainsString('E40', $crawler->filter('form.kiosk-withdraw')->text());
         $this->assertStringContainsString('E41', $crawler->filter('form.kiosk-withdraw')->text());
+    }
+
+    public function testReadOnlyAnonymousGetsNoFormAnd403OnWithdraw(): void
+    {
+        $this->grantKioskPermissions();
+        $anonymous = $this->em->find(User::class, User::ID_ANONYMOUS);
+        self::getContainer()->get(PermissionManager::class)->setPermission($anonymous, 'parts_stock', 'withdraw', false);
+        $this->em->flush();
+
+        $crawler = $this->client->request('GET', $this->partUrl());
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(0, $crawler->filter('form.kiosk-withdraw'));
+
+        $this->postWithdraw(['lot' => $this->lotId, 'amount' => '1', '_token' => 'whatever']);
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
+        $this->assertSame(10.0, $this->lotAmount($this->lotId));
+    }
+
+    public function testFailedWithdrawDoesNotLightTheDrawersAgain(): void
+    {
+        $this->grantKioskPermissions();
+        $this->withdrawToken();
+        $transport = self::getContainer()->get('messenger.transport.async');
+        $transport->reset();
+
+        $this->postWithdraw(['lot' => $this->lotId, 'amount' => '0', '_token' => 'invalid']);
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+
+        $messages = array_filter($transport->getSent(), static fn ($env) => $env->getMessage() instanceof WledHighlightMessage);
+        $this->assertCount(0, $messages);
     }
 }

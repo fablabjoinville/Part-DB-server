@@ -30,9 +30,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Gives the anonymous user exactly what the touch kiosk needs: read access to parts and their
- * data structures plus stock withdrawal, and explicitly denies editing. Safe to run repeatedly.
- * Read permissions the anonymous user already inherits from its group are left untouched.
+ * Gives the anonymous user what the touch kiosk needs: read access to parts, categories, storage locations,
+ * footprints and the attachment list (plus the read permissions these imply), and stock withdrawal. It also sets
+ * to "deny" the operations listed in PERMISSIONS (creating/editing/deleting parts, editing categories and storage
+ * locations, adding/moving stock, showing private attachments). Every other permission of the anonymous user is
+ * left as it was, so this is not a general "deny all editing". Safe to run repeatedly.
  */
 #[AsCommand('partdb:kiosk:setup-permissions', 'Configures the permissions of the anonymous user for the touch kiosk')]
 final class SetupKioskPermissionsCommand extends Command

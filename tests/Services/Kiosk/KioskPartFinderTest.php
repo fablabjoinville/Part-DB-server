@@ -120,4 +120,37 @@ final class KioskPartFinderTest extends KernelTestCase
     {
         $this->assertSame([], $this->finder->search('%'));
     }
+
+    public function testUnitRestrictedValueOnlyMatchesThatUnit(): void
+    {
+        $this->assertSame([], $this->finder->search('4k7F'));
+        $this->assertSame([], $this->finder->search('4k7H'));
+        $this->assertSame(['Res 4k7'], $this->names($this->finder->search('4k7Ω')));
+    }
+
+    public function testPartsInCategoryIsCapped(): void
+    {
+        $category = (new Category())->setName('Muitas peças');
+        $this->em->persist($category);
+        for ($i = 0; $i <= KioskPartFinder::CATEGORY_LIMIT; $i++) {
+            $this->em->persist((new Part())->setName(sprintf('Peça %03d', $i))->setCategory($category));
+        }
+        $this->em->flush();
+
+        $parts = $this->finder->partsInCategory($category);
+
+        $this->assertCount(KioskPartFinder::CATEGORY_LIMIT, $parts);
+        $this->assertSame('Peça 000', $parts[0]->getName());
+    }
+
+    public function testSortUsesFirstElectricalParameterAndKeepsPartsWithoutValueLast(): void
+    {
+        $part = (new Part())->setName('AAA sem valor')->setCategory($this->resistores);
+        $part->setDescription('Resistor de filme');
+        $this->em->persist($part);
+        $this->em->flush();
+
+        $this->assertSame(['Res 10R', 'Res 4k7', 'Res 47k', 'AAA sem valor'], $this->names($this->finder->search('Resistor')));
+        $this->assertSame(['Res 10R'], $this->names($this->finder->search('Resistor', 1)));
+    }
 }
