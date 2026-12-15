@@ -146,6 +146,16 @@
     border-color: var(--flj-laser-600);
 }
 
+/* Botões sem variante no navbar (ex.: "Opções de busca") herdavam o texto
+   navy do tema claro e sumiam no fundo navy. */
+#navbar .btn:not([class*="btn-"]),
+#navbar .btn.dropdown-toggle:not([class*="btn-outline"]):not(.btn-primary) {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: var(--flj-laser-500);
+    --bs-btn-active-color: var(--flj-laser-500);
+    color: #fff;
+}
+
 #navbar .dropdown-menu {
     --bs-dropdown-link-active-bg: var(--flj-laser-500);
 }
