@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="pt-BR">
-  <file id="frontend.en">
+  <file id="frontend.pt_BR">
     <unit id="eLrezdb" name="search.placeholder">
       <segment state="translated">
         <source>search.placeholder</source>
         <target>Pesquisar</target>
+      </segment>
+    </unit>
+    <unit id="zwRjt4e" name="search.placeholder.hotkey">
+      <segment state="translated">
+        <source>search.placeholder.hotkey</source>
+        <target>Digite / para buscar</target>
       </segment>
     </unit>
     <unit id="R4hoCqe" name="part.labelp">
@@ -55,22 +61,460 @@
         <target>Vá!</target>
       </segment>
     </unit>
-    <unit id="dBtnOk01" name="dialog.btn.ok">
+    <unit id="8NHrp1B" name="tools.value_calc.band">
+      <segment state="translated">
+        <source>tools.value_calc.band</source>
+        <target>faixa</target>
+      </segment>
+    </unit>
+    <unit id="b1W.ty2" name="tools.value_calc.resistor.band_digit">
+      <segment state="translated">
+        <source>tools.value_calc.resistor.band_digit</source>
+        <target>Dígito</target>
+      </segment>
+    </unit>
+    <unit id="if36Rhc" name="tools.value_calc.resistor.band_multiplier">
+      <segment state="translated">
+        <source>tools.value_calc.resistor.band_multiplier</source>
+        <target>Multiplicador</target>
+      </segment>
+    </unit>
+    <unit id="uMbFLuC" name="tools.value_calc.resistor.band_tolerance">
+      <segment state="translated">
+        <source>tools.value_calc.resistor.band_tolerance</source>
+        <target>Tolerância</target>
+      </segment>
+    </unit>
+    <unit id="sRmfLCC" name="tools.value_calc.resistor.band_temp">
+      <segment state="translated">
+        <source>tools.value_calc.resistor.band_temp</source>
+        <target>Coef. de temp.</target>
+      </segment>
+    </unit>
+    <unit id="Xb.ilcW" name="tools.value_calc.color.black">
+      <segment state="translated">
+        <source>tools.value_calc.color.black</source>
+        <target>Preto</target>
+      </segment>
+    </unit>
+    <unit id="PBKb8pe" name="tools.value_calc.color.brown">
+      <segment state="translated">
+        <source>tools.value_calc.color.brown</source>
+        <target>Marrom</target>
+      </segment>
+    </unit>
+    <unit id="6bocMwZ" name="tools.value_calc.color.red">
+      <segment state="translated">
+        <source>tools.value_calc.color.red</source>
+        <target>Vermelho</target>
+      </segment>
+    </unit>
+    <unit id="n_RBI2U" name="tools.value_calc.color.orange">
+      <segment state="translated">
+        <source>tools.value_calc.color.orange</source>
+        <target>Laranja</target>
+      </segment>
+    </unit>
+    <unit id="11z_mb2" name="tools.value_calc.color.yellow">
+      <segment state="translated">
+        <source>tools.value_calc.color.yellow</source>
+        <target>Amarelo</target>
+      </segment>
+    </unit>
+    <unit id="2d2CBoM" name="tools.value_calc.color.green">
+      <segment state="translated">
+        <source>tools.value_calc.color.green</source>
+        <target>Verde</target>
+      </segment>
+    </unit>
+    <unit id="Qj05n9A" name="tools.value_calc.color.blue">
+      <segment state="translated">
+        <source>tools.value_calc.color.blue</source>
+        <target>Azul</target>
+      </segment>
+    </unit>
+    <unit id="3S7y1V2" name="tools.value_calc.color.violet">
+      <segment state="translated">
+        <source>tools.value_calc.color.violet</source>
+        <target>Violeta</target>
+      </segment>
+    </unit>
+    <unit id="RcWwZ_a" name="tools.value_calc.color.grey">
+      <segment state="translated">
+        <source>tools.value_calc.color.grey</source>
+        <target>Cinza</target>
+      </segment>
+    </unit>
+    <unit id="aCr77cX" name="tools.value_calc.color.white">
+      <segment state="translated">
+        <source>tools.value_calc.color.white</source>
+        <target>Branco</target>
+      </segment>
+    </unit>
+    <unit id="a7mo6Tp" name="tools.value_calc.color.gold">
+      <segment state="translated">
+        <source>tools.value_calc.color.gold</source>
+        <target>Dourado</target>
+      </segment>
+    </unit>
+    <unit id="CTnV6gp" name="tools.value_calc.color.silver">
+      <segment state="translated">
+        <source>tools.value_calc.color.silver</source>
+        <target>Prateado</target>
+      </segment>
+    </unit>
+    <unit id="xaM85dV" name="tools.value_calc.invalid_input">
+      <segment state="translated">
+        <source>tools.value_calc.invalid_input</source>
+        <target>Entrada inválida</target>
+      </segment>
+    </unit>
+    <unit id="wCt3Hyw" name="tools.value_calc.tolerance">
+      <segment state="translated">
+        <source>tools.value_calc.tolerance</source>
+        <target>Tolerância</target>
+      </segment>
+    </unit>
+    <unit id="lW7.9rL" name="tools.value_calc.attach.nothing">
+      <segment state="translated">
+        <source>tools.value_calc.attach.nothing</source>
+        <target>Gere uma imagem primeiro.</target>
+      </segment>
+    </unit>
+    <unit id="C8t__3k" name="user.password_strength.crack_time">
+      <segment state="translated">
+        <source>user.password_strength.crack_time</source>
+        <target>Tempo estimado para quebrar: %time%</target>
+      </segment>
+    </unit>
+    <unit id="Z28duH9" name="dialog.btn.ok">
       <segment state="translated">
         <source>dialog.btn.ok</source>
         <target>OK</target>
       </segment>
     </unit>
-    <unit id="dBtnCcl1" name="dialog.btn.cancel">
+    <unit id="KZkbUfJ" name="dialog.btn.cancel">
       <segment state="translated">
         <source>dialog.btn.cancel</source>
         <target>Cancelar</target>
       </segment>
     </unit>
-    <unit id="dBtnDny1" name="dialog.btn.deny">
+    <unit id="WCJ5ZOn" name="dialog.btn.deny">
       <segment state="translated">
         <source>dialog.btn.deny</source>
         <target>Não</target>
+      </segment>
+    </unit>
+    <unit id="FmJhI_Z" name="attachment.3d_viewer.load_error">
+      <segment state="translated">
+        <source>attachment.3d_viewer.load_error</source>
+        <target>Não foi possível carregar este modelo 3D. O arquivo pode estar danificado ou usar um recurso não suportado.</target>
+      </segment>
+    </unit>
+    <unit id="4xIiJ40" name="attachment.3d_viewer.unsupported_format">
+      <segment state="translated">
+        <source>attachment.3d_viewer.unsupported_format</source>
+        <target>O formato de arquivo "%format%" não pode ser exibido no visualizador de modelo 3D.</target>
+      </segment>
+    </unit>
+    <unit id="ZhCj4sR" name="attachment.3d_viewer.webgl_unavailable">
+      <segment state="translated">
+        <source>attachment.3d_viewer.webgl_unavailable</source>
+        <target>O visualizador de modelo 3D precisa de WebGL, que não está disponível neste navegador.</target>
+      </segment>
+    </unit>
+    <unit id="avESzTS" name="attachment.3d_viewer.info">
+      <segment state="translated">
+        <source>attachment.3d_viewer.info</source>
+        <target>Tamanho: %dimensions% · %triangles% triângulos</target>
+      </segment>
+    </unit>
+    <unit id="uwe4FG4" name="attachment.3d_viewer.unit.from_file">
+      <segment state="translated">
+        <source>attachment.3d_viewer.unit.from_file</source>
+        <target>Unidade obtida do arquivo do modelo</target>
+      </segment>
+    </unit>
+    <unit id="2VLzIJ7" name="attachment.3d_viewer.unit.assumed">
+      <segment state="translated">
+        <source>attachment.3d_viewer.unit.assumed</source>
+        <target>Este formato de arquivo não armazena unidade; assume-se milímetros</target>
+      </segment>
+    </unit>
+    <unit id="XG3.Rnv" name="attachment.3d_viewer.metadata.file">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.file</source>
+        <target>Arquivo</target>
+      </segment>
+    </unit>
+    <unit id="ydK7ifK" name="attachment.3d_viewer.metadata.format">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.format</source>
+        <target>Formato</target>
+      </segment>
+    </unit>
+    <unit id="HYZb5Sl" name="attachment.3d_viewer.metadata.file_size">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.file_size</source>
+        <target>Tamanho do arquivo</target>
+      </segment>
+    </unit>
+    <unit id="hMwHd_e" name="attachment.3d_viewer.metadata.unit">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.unit</source>
+        <target>Unidade</target>
+      </segment>
+    </unit>
+    <unit id="TPmedyZ" name="attachment.3d_viewer.metadata.geometry">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.geometry</source>
+        <target>Geometria</target>
+      </segment>
+    </unit>
+    <unit id="givcmYb" name="attachment.3d_viewer.metadata.dimensions">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.dimensions</source>
+        <target>Caixa delimitadora</target>
+      </segment>
+    </unit>
+    <unit id="UmfpNIz" name="attachment.3d_viewer.metadata.volume">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.volume</source>
+        <target>Volume</target>
+      </segment>
+    </unit>
+    <unit id="Y8pzj71" name="attachment.3d_viewer.metadata.surface_area">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.surface_area</source>
+        <target>Área da superfície</target>
+      </segment>
+    </unit>
+    <unit id="8e2NNW4" name="attachment.3d_viewer.metadata.triangles">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.triangles</source>
+        <target>Triângulos</target>
+      </segment>
+    </unit>
+    <unit id="LzjvwpF" name="attachment.3d_viewer.metadata.vertices">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.vertices</source>
+        <target>Vértices</target>
+      </segment>
+    </unit>
+    <unit id="ugbcSUh" name="attachment.3d_viewer.metadata.objects">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.objects</source>
+        <target>Objetos</target>
+      </segment>
+    </unit>
+    <unit id="MVr1Mh6" name="attachment.3d_viewer.metadata.materials">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.materials</source>
+        <target>Materiais</target>
+      </segment>
+    </unit>
+    <unit id="bNJumSw" name="attachment.3d_viewer.metadata.approximate">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.approximate</source>
+        <target>exato apenas para um modelo fechado</target>
+      </segment>
+    </unit>
+    <unit id="iAZnunF" name="attachment.3d_viewer.metadata.source">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.source</source>
+        <target>Origem</target>
+      </segment>
+    </unit>
+    <unit id="7nKrSaL" name="attachment.3d_viewer.metadata.description">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.description</source>
+        <target>Descrição</target>
+      </segment>
+    </unit>
+    <unit id="70QJSK1" name="attachment.3d_viewer.metadata.name">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.name</source>
+        <target>Nome no arquivo</target>
+      </segment>
+    </unit>
+    <unit id="ryvQpKu" name="attachment.3d_viewer.metadata.timestamp">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.timestamp</source>
+        <target>Criado</target>
+      </segment>
+    </unit>
+    <unit id="cFIfa.Z" name="attachment.3d_viewer.metadata.author">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.author</source>
+        <target>Autor</target>
+      </segment>
+    </unit>
+    <unit id="gECYUC9" name="attachment.3d_viewer.metadata.organization">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.organization</source>
+        <target>Organização</target>
+      </segment>
+    </unit>
+    <unit id="mLwqLVA" name="attachment.3d_viewer.metadata.preprocessor">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.preprocessor</source>
+        <target>Exportado com</target>
+      </segment>
+    </unit>
+    <unit id="W9WSUY7" name="attachment.3d_viewer.metadata.originating_system">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.originating_system</source>
+        <target>Sistema CAD</target>
+      </segment>
+    </unit>
+    <unit id="gNUelSp" name="attachment.3d_viewer.metadata.authorisation">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.authorisation</source>
+        <target>Autorização</target>
+      </segment>
+    </unit>
+    <unit id="iFmjRgQ" name="attachment.3d_viewer.metadata.schema">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.schema</source>
+        <target>Esquema</target>
+      </segment>
+    </unit>
+    <unit id="8MG4oHq" name="attachment.3d_viewer.metadata.header">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.header</source>
+        <target>Cabeçalho do arquivo</target>
+      </segment>
+    </unit>
+    <unit id="WjcOC6A" name="attachment.3d_viewer.metadata.generator">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.generator</source>
+        <target>Gerador</target>
+      </segment>
+    </unit>
+    <unit id="8.ITAEx" name="attachment.3d_viewer.metadata.version">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.version</source>
+        <target>Versão do formato</target>
+      </segment>
+    </unit>
+    <unit id="_g9la.b" name="attachment.3d_viewer.metadata.copyright">
+      <segment state="translated">
+        <source>attachment.3d_viewer.metadata.copyright</source>
+        <target>Copyright</target>
+      </segment>
+    </unit>
+    <unit id="1b7adHJ" name="attachment.3d_viewer.parts.unnamed">
+      <segment state="translated">
+        <source>attachment.3d_viewer.parts.unnamed</source>
+        <target>Peça %number%</target>
+      </segment>
+    </unit>
+    <unit id="ngVWFrn" name="search.sort.label">
+      <segment state="translated">
+        <source>search.sort.label</source>
+        <target>Ordenar por</target>
+      </segment>
+    </unit>
+    <unit id="dTD1kWN" name="search.sort.name">
+      <segment state="translated">
+        <source>search.sort.name</source>
+        <target>Nome</target>
+      </segment>
+    </unit>
+    <unit id="8ul4F4G" name="search.sort.manufacturer">
+      <segment state="translated">
+        <source>search.sort.manufacturer</source>
+        <target>Fabricante</target>
+      </segment>
+    </unit>
+    <unit id="PHZo3qu" name="search.sort.supplier">
+      <segment state="translated">
+        <source>search.sort.supplier</source>
+        <target>Fornecedor</target>
+      </segment>
+    </unit>
+    <unit id="d.96baU" name="search.sort.added">
+      <segment state="translated">
+        <source>search.sort.added</source>
+        <target>Data de criação</target>
+      </segment>
+    </unit>
+    <unit id="lFB2B.G" name="search.sort.modified">
+      <segment state="translated">
+        <source>search.sort.modified</source>
+        <target>Última modificação</target>
+      </segment>
+    </unit>
+    <unit id="yz117r." name="search.sort.top_category">
+      <segment state="translated">
+        <source>search.sort.top_category</source>
+        <target>Categoria de nível superior</target>
+      </segment>
+    </unit>
+    <unit id="00rI5sZ" name="search.sort.category">
+      <segment state="translated">
+        <source>search.sort.category</source>
+        <target>Categoria</target>
+      </segment>
+    </unit>
+    <unit id="F7CCGza" name="search.sort.ascending">
+      <segment state="translated">
+        <source>search.sort.ascending</source>
+        <target>crescente</target>
+      </segment>
+    </unit>
+    <unit id="NShKe.S" name="search.sort.descending">
+      <segment state="translated">
+        <source>search.sort.descending</source>
+        <target>decrescente</target>
+      </segment>
+    </unit>
+    <unit id="O_I8BVJ" name="attachment.create_from_clipboard.error">
+      <segment state="translated">
+        <source>attachment.create_from_clipboard.error</source>
+        <target>Nenhuma imagem pôde ser lida da área de transferência. Verifique se uma imagem foi copiada e se o acesso à área de transferência é permitido. Para adicionar outros arquivos, pressione Ctrl+V no campo de URL de um anexo.</target>
+      </segment>
+    </unit>
+    <unit id="9eMI1se" name="update_manager.major_update.title">
+      <segment state="translated">
+        <source>update_manager.major_update.title</source>
+        <target>Atualização maior para %target%</target>
+      </segment>
+    </unit>
+    <unit id="REGebzf" name="update_manager.major_update.message">
+      <segment state="translated">
+        <source>update_manager.major_update.message</source>
+        <target>Você está prestes a atualizar o Part-DB da versão %current% para %target%. Esta é uma nova versão principal, que pode conter mudanças incompatíveis e exigir etapas manuais adicionais (ex.: novos requisitos de sistema ou alterações de configuração) para o Part-DB funcionar corretamente. Leia com atenção as dicas de atualização e as notas de versão antes de iniciar a atualização.</target>
+      </segment>
+    </unit>
+    <unit id="yvURaVQ" name="update_manager.major_update.upgrade_guide">
+      <segment state="translated">
+        <source>update_manager.major_update.upgrade_guide</source>
+        <target>Dicas de atualização (documentação)</target>
+      </segment>
+    </unit>
+    <unit id="JnLV1t_" name="update_manager.major_update.release_notes">
+      <segment state="translated">
+        <source>update_manager.major_update.release_notes</source>
+        <target>Notas de versão</target>
+      </segment>
+    </unit>
+    <unit id="pauP28R" name="update_manager.major_update.checkbox">
+      <segment state="translated">
+        <source>update_manager.major_update.checkbox</source>
+        <target>Li as dicas de atualização e executarei as etapas adicionais necessárias</target>
+      </segment>
+    </unit>
+    <unit id="tgZEmZ1" name="update_manager.major_update.checkbox_required">
+      <segment state="translated">
+        <source>update_manager.major_update.checkbox_required</source>
+        <target>Confirme que você leu as dicas de atualização.</target>
+      </segment>
+    </unit>
+    <unit id="0u9qxBr" name="update_manager.major_update.confirm">
+      <segment state="translated">
+        <source>update_manager.major_update.confirm</source>
+        <target>Iniciar atualização</target>
       </segment>
     </unit>
   </file>

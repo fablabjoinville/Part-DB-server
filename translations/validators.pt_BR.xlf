@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="pt-BR">
-  <file id="validators.en">
+  <file id="validators.pt_BR">
     <unit id="cRbk.cm" name="part.master_attachment.must_be_picture">
       <segment state="translated">
         <source>part.master_attachment.must_be_picture</source>
@@ -169,6 +169,48 @@
         <target>Você selecionou menos quantidade para retirar que a necessária! Adicione a quantidade necessária.</target>
       </segment>
     </unit>
+    <unit id="B7XDAYh" name="validator.project_build.builds_lot_instock_unknown">
+      <segment state="translated">
+        <source>validator.project_build.builds_lot_instock_unknown</source>
+        <target>O estoque deste lote é desconhecido, então as montagens não podem ser adicionadas a ele. Selecione outro lote ou crie um novo.</target>
+      </segment>
+    </unit>
+    <unit id="U1jcxQe" name="validator.project_plan.lot_must_not_smaller_0">
+      <segment state="translated">
+        <source>validator.project_plan.lot_must_not_smaller_0</source>
+        <target>A quantidade reservada não pode ser negativa!</target>
+      </segment>
+    </unit>
+    <unit id="MIf3RgY" name="validator.project_plan.lot_must_not_bigger_than_available">
+      <segment state="translated">
+        <source>validator.project_plan.lot_must_not_bigger_than_available</source>
+        <target>Você selecionou uma quantidade a reservar maior do que a disponível no momento (ainda não reservada) neste lote!</target>
+      </segment>
+    </unit>
+    <unit id="A1pMPtv" name="validator.project_plan.lot_bigger_than_needed">
+      <segment state="translated">
+        <source>validator.project_plan.lot_bigger_than_needed</source>
+        <target>Você selecionou uma quantidade a reservar maior do que a necessária! Remova a quantidade desnecessária.</target>
+      </segment>
+    </unit>
+    <unit id="VwJddnI" name="validator.part_lot.part_has_reservations">
+      <segment state="translated">
+        <source>validator.part_lot.part_has_reservations</source>
+        <target>A peça deste lote não pode ser alterada, porque o estoque deste lote está reservado para montagens planejadas. Execute ou cancele essas montagens antes.</target>
+      </segment>
+    </unit>
+    <unit id="PNk5WHS" name="project.bom_entry.part_has_reservations">
+      <segment state="translated">
+        <source>project.bom_entry.part_has_reservations</source>
+        <target>A peça desta entrada de BOM não pode ser alterada, porque o estoque dela está reservado para montagens planejadas deste projeto. Execute ou cancele essas montagens antes.</target>
+      </segment>
+    </unit>
+    <unit id="U.rp3VK" name="project.bom_entry.project_has_reservations">
+      <segment state="translated">
+        <source>project.bom_entry.project_has_reservations</source>
+        <target>Esta entrada de BOM não pode ser movida para outro projeto, porque há estoque reservado para ela por montagens planejadas. Execute ou cancele essas montagens antes.</target>
+      </segment>
+    </unit>
     <unit id="yZGS8uZ" name="part.name.must_match_category_regex">
       <segment state="translated">
         <source>part.name.must_match_category_regex</source>
@@ -179,6 +221,12 @@
       <segment state="translated">
         <source>validator.attachment.name_not_blank</source>
         <target>Adicione um valor aqui, ou insira um arquivo para automaticamente usar o nome do arquivo como nome do anexo.</target>
+      </segment>
+    </unit>
+    <unit id="sfKWMsX" name="validator.attachment.external_url_invalid_scheme">
+      <segment state="translated">
+        <source>validator.attachment.external_url_invalid_scheme</source>
+        <target>Somente URLs HTTP e HTTPS são permitidas para anexos externos.</target>
       </segment>
     </unit>
     <unit id="DH0IkNR" name="validator.part_lot.owner_must_match_storage_location_owner">
@@ -251,6 +299,54 @@
       <segment state="translated">
         <source>validator.invalid_gtin</source>
         <target>Esse não é um GTIN / EAN válido!</target>
+      </segment>
+    </unit>
+    <unit id="vnpejmb" name="info_providers.validation.provider_id_without_key">
+      <segment state="translated">
+        <source>info_providers.validation.provider_id_without_key</source>
+        <target>Se você informar um ID do provedor, também precisa informar um provedor de informações, ou remover ambos.</target>
+      </segment>
+    </unit>
+    <unit id="yFlA5OA" name="info_providers.validation.provider_url_without_key">
+      <segment state="translated">
+        <source>info_providers.validation.provider_url_without_key</source>
+        <target>Se você informar uma URL do provedor, também precisa informar um provedor de informações.</target>
+      </segment>
+    </unit>
+    <unit id="gUHUXoV" name="info_providers.validation.provider_key_without_id">
+      <segment state="translated">
+        <source>info_providers.validation.provider_key_without_id</source>
+        <target>Se você informar um provedor de informações, também precisa informar um ID do provedor, ou remover ambos.</target>
+      </segment>
+    </unit>
+    <unit id="dTHY_Rh" name="settings.external_part_links.rules.unknown_placeholder">
+      <segment state="translated">
+        <source>settings.external_part_links.rules.unknown_placeholder</source>
+        <target>Placeholder desconhecido "{%placeholder%}". Somente {mpn}, {manufacturer}, {ipn}, {name}, {category}, {footprint} e {id} são suportados.</target>
+      </segment>
+    </unit>
+    <unit id="wHI1itr" name="settings.external_part_links.rules.invalid_template">
+      <segment state="translated">
+        <source>settings.external_part_links.rules.invalid_template</source>
+        <target>Isto não resulta em uma URL https válida depois que os placeholders são preenchidos.</target>
+      </segment>
+    </unit>
+    <unit id="_R2ZObw" name="validator.import.edit_permissions_required">
+      <segment state="translated">
+        <source>validator.import.edit_permissions_required</source>
+        <target>"%name%": Você não tem permissão para definir o campo "%field%", pois isso alteraria permissões. Isso exige a permissão de editar permissões.</target>
+      </segment>
+    </unit>
+    <unit id="BAWSnxu" name="tag.name.not_unique">
+      <segment state="translated">
+        <source>tag.name.not_unique</source>
+        <target>Já existe uma tag com este nome. As tags são comparadas sem diferenciar maiúsculas e minúsculas.</target>
+      </segment>
+    </unit>
+    <unit id="tZMfYYk" name="tag.name.no_comma">
+      <segment state="translated">
+        <source>tag.name.no_comma</source>
+        <target>O nome de uma tag não pode conter vírgula, pois as tags são separadas por vírgulas.</target>
       </segment>
     </unit>
   </file>
