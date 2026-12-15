@@ -56,6 +56,11 @@ final class ElectricalValueParserTest extends TestCase
         }
     }
 
+    public function testParseHugeNumberIsNull(): void
+    {
+        $this->assertNull((new ElectricalValueParser())->parse(str_repeat('9', 400)));
+    }
+
     #[DataProvider('invalidProvider')]
     public function testParseInvalid(string $in): void
     {

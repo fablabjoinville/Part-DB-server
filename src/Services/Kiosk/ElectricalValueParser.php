@@ -64,6 +64,10 @@ final class ElectricalValueParser
             };
         }
 
+        if (!is_finite($value)) {
+            return null;
+        }
+
         return new ParsedValue($value, $unit);
     }
 }
