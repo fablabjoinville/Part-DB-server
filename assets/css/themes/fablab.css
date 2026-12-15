@@ -364,6 +364,25 @@ code, kbd, pre, samp {
     border-bottom-color: var(--flj-laser-500);
 }
 
+/* Cabeçalhos coloridos (ex.: "Primeiros passos" usa .bg-info sem
+   .text-white): o texto herdava o navy do corpo e sumia no fundo. */
+.card-header.bg-primary,
+.card-header.bg-secondary,
+.card-header.bg-success,
+.card-header.bg-info,
+.card-header.bg-danger,
+.card-header.bg-dark {
+    color: #fff;
+}
+
+.card-header.bg-warning {
+    color: var(--flj-navy-900);
+}
+
+.card-header[class*="bg-"] :is(h1, h2, h3, h4, h5, h6, .card-title, a) {
+    color: inherit;
+}
+
 [data-bs-theme=dark] .card {
     --bs-card-bg: var(--flj-navy-800);
     --bs-card-cap-bg: var(--flj-navy-700);
