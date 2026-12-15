@@ -24,7 +24,7 @@
                         <span class="kiosk-lot-location">
                             <i class="fa-solid fa-box-archive"></i>
                             {{ lot.storageLocation is not null ? lot.storageLocation.name : 'kiosk.location.none'|trans }}
-                            {% if lot in highlightable_lots %}
+                            {% if lot.id in highlightable_lots|map(l => l.id) %}
                                 <span class="kiosk-lit"><i class="fa-solid fa-lightbulb"></i> {% trans %}kiosk.location.lit{% endtrans %}</span>
                             {% endif %}
                         </span>
