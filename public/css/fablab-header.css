@@ -7,7 +7,9 @@
     --bs-navbar-brand-hover-color: var(--flj-laser-500);
     --bs-navbar-disabled-color: rgba(255, 255, 255, .4);
     padding-block: .6rem;
-    background-color: var(--flj-navy-800);
+    /* !important: o template usa .bg-body-tertiary, que no modo claro pinta
+       o navbar de branco com !important e esconde logo e links brancos. */
+    background-color: var(--flj-navy-800) !important;
     border-bottom: 3px solid var(--flj-laser-500);
     box-shadow: none;
     color: #fff;
