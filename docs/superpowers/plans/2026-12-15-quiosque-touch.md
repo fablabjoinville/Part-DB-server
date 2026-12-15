@@ -39,7 +39,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 
 ---
 
-### Tarefa 1: parser de valores elétricos
+### Task 1: parser de valores elétricos
 
 **Arquivos:**
 - Criar `src/Services/Kiosk/ElectricalValueParser.php` e `src/Services/Kiosk/ParsedValue.php`
@@ -60,7 +60,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 - [ ] **Passo 4:** rodar o teste de novo. Esperado: PASS.
 - [ ] **Passo 5:** commit `feat(quiosque): parser de valores elétricos (4k7, 100n, 22pF)`.
 
-### Tarefa 2: dispatcher do WLED fora do PartController
+### Task 2: dispatcher do WLED fora do PartController
 
 **Arquivos:**
 - Criar `src/Services/Wled/WledHighlightDispatcher.php`
@@ -81,7 +81,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 - [ ] **Passo 4:** rodar `php bin/phpunit tests/Services/Wled tests/Controller`. Esperado: PASS, incluindo os testes existentes do `PartController`.
 - [ ] **Passo 5:** commit `refactor(wled): extrai WledHighlightDispatcher do PartController`.
 
-### Tarefa 3: busca do quiosque
+### Task 3: busca do quiosque
 
 **Arquivos:**
 - Criar `src/Services/Kiosk/KioskPartFinder.php`
@@ -107,7 +107,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 - [ ] **Passo 4:** rodar o teste. Esperado: PASS.
 - [ ] **Passo 5:** commit `feat(quiosque): busca por texto e por valor de bancada`.
 
-### Tarefa 4: permissões do anônimo, controller, layout e telas de leitura
+### Task 4: permissões do anônimo, controller, layout e telas de leitura
 
 **Arquivos:**
 - Criar `src/Command/Kiosk/SetupKioskPermissionsCommand.php`, com o nome `partdb:kiosk:setup-permissions`.
@@ -139,7 +139,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 - [ ] **Passo 4:** rodar os testes. Esperado: PASS. Rodar também `yarn build`, que deve sair sem erro.
 - [ ] **Passo 5:** commit `feat(quiosque): telas de busca, categorias e peça sem login`.
 
-### Tarefa 5: retirada "PEGUEI"
+### Task 5: retirada "PEGUEI"
 
 **Arquivos:**
 - Modificar `src/Controller/KioskController.php`, `templates/kiosk/part.html.twig` e os `.xlf`.
@@ -165,7 +165,7 @@ Casos que nenhum teste das tarefas cobre e que mais podem atrapalhar quem usa o 
 - [ ] **Passo 4:** rodar `php bin/phpunit tests/Controller/KioskWithdrawTest.php tests/Controller/KioskControllerTest.php`. Esperado: PASS.
 - [ ] **Passo 5:** commit `feat(quiosque): retirada PEGUEI sem login`.
 
-### Tarefa 6: documentação de uso e teste no navegador
+### Task 6: documentação de uso e teste no navegador
 
 **Arquivos:**
 - Criar `docs/usage/kiosk.md`.
