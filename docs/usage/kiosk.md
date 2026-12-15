@@ -6,10 +6,10 @@ Telas (todas sob `/pt_BR/quiosque`): início, lista por categoria, busca (inclus
 
 ## Ativar
 
-O quiosque usa o usuário anônimo do Part-DB. Dê a ele só as permissões necessárias com o comando abaixo, no servidor do laboratório (pasta `/apps/PartDB`):
+O quiosque usa o usuário anônimo do Part-DB. Dê a ele só as permissões necessárias com o comando abaixo, no servidor do laboratório (pasta `/apps/PartDB`). O `tee` guarda a saída num arquivo, que você vai usar para voltar atrás:
 
 ```bash
-docker compose exec -u www-data partdb php bin/console partdb:kiosk:setup-permissions
+docker compose exec -T -u www-data partdb php bin/console partdb:kiosk:setup-permissions | tee ~/kiosk-perms-$(date +%F).txt
 ```
 
 O comando pode ser repetido sem problema. Ele permite ao anônimo:
@@ -17,9 +17,11 @@ O comando pode ser repetido sem problema. Ele permite ao anônimo:
 - ler peças, categorias, locais de armazenamento, footprints e a lista de anexos;
 - retirar estoque (`parts_stock.withdraw`).
 
-E nega explicitamente criar, editar e apagar peças, editar categorias e locais, adicionar ou mover estoque e ver anexos privados. Ele mostra uma tabela com o que mudou (antes e depois).
+E nega criar, editar e apagar peças, editar categorias e locais, adicionar ou mover estoque e ver anexos privados. As outras permissões do anônimo ficam como estavam. O comando mostra uma tabela com o que mudou (antes e depois), e o `tee` salva essa tabela em `~/kiosk-perms-AAAA-MM-DD.txt`. Guarde esse arquivo.
 
 ## Abrir a tela
+
+Nunca faça login no Part-DB no computador do quiosque. Com login, a tela passa a ter as permissões dessa pessoa, e qualquer um que tocar nela age em nome dela.
 
 No computador ligado à tela, abra o Chromium em modo quiosque:
 
@@ -34,13 +36,15 @@ O teclado é da própria página (letras, números, vírgula e as teclas `p` `n`
 Para desligar o quiosque, tire as permissões do anônimo pela interface:
 
 1. Entre como administrador.
-2. Vá em **Sistema > Usuários** e abra o usuário `anonymous`.
-3. Na aba **Permissões**, volte as linhas abaixo para "Herdar" (ou para o valor que você usava antes):
+2. Vá em **Ferramentas > Sistema > Usuários** e abra o usuário `anonymous`.
+3. Na aba **Permissões**, volte cada linha do arquivo `~/kiosk-perms-AAAA-MM-DD.txt` salvo na ativação para o valor da coluna `Before` (`allow` = "Permitido", `deny` = "Proibido", `inherit` = "Herdar do grupo (pai)"). São estas linhas, mais as leituras ligadas junto (veja abaixo):
    - **Peças**: ler, criar, editar e apagar;
    - **Categorias** e **Locais de armazenamento**: ler e editar;
    - **Footprints**: ler;
    - **Anexos**: listar anexos e ver anexos privados;
-   - **Estoque das peças**: retirar, adicionar e mover.
+   - **Estoque de peças**: retirar, adicionar e mover.
 4. Salve.
 
-A tabela que o comando `partdb:kiosk:setup-permissions` mostrou ao ser executado lista o valor anterior de cada permissão, caso você queira restaurar exatamente. Sem a permissão de leitura de peças, o quiosque passa a responder "acesso negado".
+O arquivo lista todas as permissões que o comando mudou, inclusive as leituras que ele liga junto porque a leitura de peças depende delas.
+
+Sem a permissão de leitura de peças, todas as telas do quiosque mostram "Indisponível" (erro 403), sem pedir login. Sem `parts_stock.withdraw`, o botão PEGUEI some e a retirada é recusada com 403.
