@@ -2,7 +2,7 @@ import { Controller } from '@hotwired/stimulus';
 
 /**
  * Goes back to the kiosk home after a period without touch or key presses.
- * Does nothing on the home page itself.
+ * On the home page itself it does not navigate: it clears the search field and closes the keyboard.
  */
 export default class extends Controller {
     static values = {
@@ -21,12 +21,20 @@ export default class extends Controller {
 
     reset() {
         clearTimeout(this.timer);
-        if (this.isHomeValue) {
-            return;
-        }
-        this.timer = setTimeout(() => {
+        this.timer = setTimeout(() => this.expire(), this.timeoutValue);
+    }
+
+    expire() {
+        if (!this.isHomeValue) {
             // replace(): the abandoned page must not come back with the browser's back gesture
             window.location.replace(this.homeUrlValue);
-        }, this.timeoutValue);
+            return;
+        }
+
+        this.element.querySelectorAll('input[type="search"]').forEach((input) => {
+            input.value = '';
+            input.blur();
+        });
+        this.dispatch('expired');
     }
 }

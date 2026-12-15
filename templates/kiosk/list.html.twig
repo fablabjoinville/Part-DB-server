@@ -12,7 +12,7 @@
         {% if title is not null %}
             {{ title }}
         {% else %}
-            {% trans with {'%query%': query} %}kiosk.search.results_for{% endtrans %}
+            {{ 'kiosk.search.results_for'|trans({'%query%': query}) }}
         {% endif %}
         <span class="kiosk-list-count">({{ parts|length }})</span>
     </h1>

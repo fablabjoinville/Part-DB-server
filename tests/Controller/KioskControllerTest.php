@@ -110,6 +110,15 @@ final class KioskControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    public function testSearchQueryIsEscaped(): void
+    {
+        $crawler = $this->client->request('GET', '/pt_BR/quiosque/busca?q='.rawurlencode('<b>x</b>'));
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(0, $crawler->filter('main b'));
+        $this->assertStringContainsString('&lt;b&gt;x&lt;/b&gt;', (string) $this->client->getResponse()->getContent());
+    }
+
     public function testPartPageDispatchesHighlight(): void
     {
         $this->client->request('GET', '/pt_BR/quiosque/peca/'.$this->resistor->getID());
