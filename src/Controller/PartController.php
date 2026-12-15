@@ -52,6 +52,7 @@ use App\Services\LogSystem\HistoryHelper;
 use App\Services\LogSystem\TimeTravel;
 use App\Services\Parameters\ParameterExtractor;
 use App\Services\Parts\PartLotWithdrawAddHelper;
+use App\Services\Wled\WledHighlightDispatcher;
 use App\Services\Parts\PricedetailHelper;
 use App\Services\ProjectSystem\ProjectBuildPartHelper;
 use App\Settings\BehaviorSettings\PartInfoSettings;
@@ -65,7 +66,6 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Form\FormInterface;
-use App\Message\WledHighlightMessage;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpClient\Exception\ClientException;
 use Symfony\Component\HttpClient\Exception\ServerException;
@@ -73,7 +73,6 @@ use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
@@ -96,7 +95,7 @@ final class PartController extends AbstractController
         private readonly EventCommentHelper $commentHelper,
         private readonly PartInfoSettings $partInfoSettings,
         private readonly IpnSuggestSettings $ipnSuggestSettings,
-        private readonly MessageBusInterface $messageBus,
+        private readonly WledHighlightDispatcher $wledDispatcher,
     ) {
     }
 
@@ -121,7 +120,7 @@ final class PartController extends AbstractController
         // Dispatch WLED highlight for each lot that has a fully-configured storage location.
         // Skip during time-travel views (timestamp set) to avoid spurious flashes.
         if ($timestamp === null) {
-            $this->dispatchWledHighlight($part);
+            $this->wledDispatcher->dispatchForPart($part);
         }
 
         $timeTravel_timestamp = null;
@@ -200,7 +199,7 @@ final class PartController extends AbstractController
     {
         $this->denyAccessUnlessGranted('read', $part);
 
-        $dispatched = $this->dispatchWledHighlight($part);
+        $dispatched = $this->wledDispatcher->dispatchForPart($part);
 
         return new JsonResponse(['dispatched' => $dispatched]);
     }
@@ -218,41 +217,7 @@ final class PartController extends AbstractController
             return new JsonResponse(['dispatched' => 0]);
         }
 
-        $location = $lot->getStorageLocation();
-        if (!$location instanceof StorageLocation || !$this->isWledHighlightable($location)) {
-            return new JsonResponse(['dispatched' => 0]);
-        }
-
-        $this->messageBus->dispatch(new WledHighlightMessage($part->getID(), $location->getID()));
-
-        return new JsonResponse(['dispatched' => 1]);
-    }
-
-    /**
-     * Dispatches a WledHighlightMessage for every lot of the given part that
-     * has a storage location with a fully-configured LED range.
-     * Returns the number of messages dispatched.
-     */
-    private function dispatchWledHighlight(Part $part): int
-    {
-        $count = 0;
-        foreach ($part->getPartLots() as $lot) {
-            $location = $lot->getStorageLocation();
-            if (!$location instanceof StorageLocation || !$this->isWledHighlightable($location)) {
-                continue;
-            }
-            $this->messageBus->dispatch(new WledHighlightMessage($part->getID(), $location->getID()));
-            ++$count;
-        }
-        return $count;
-    }
-
-    private function isWledHighlightable(StorageLocation $location): bool
-    {
-        if ($location->getWledLedStart() !== null) {
-            return true;
-        }
-        return (bool) preg_match('/^[A-Za-z]+\d+$/i', trim($location->getName() ?? ''));
+        return new JsonResponse(['dispatched' => $this->wledDispatcher->dispatchForLot($lot)]);
     }
 
     #[Route(path: '/{id}/add_lot', name: 'part_lot_add', methods: ['POST'])]
