@@ -1,0 +1,22 @@
+{% extends 'kiosk/_layout.html.twig' %}
+
+{% block header %}
+    <h1 class="kiosk-prompt">{% trans %}kiosk.home.prompt{% endtrans %}</h1>
+    {% include 'kiosk/_search_form.html.twig' with {query: ''} %}
+{% endblock %}
+
+{% block content %}
+    {% if categories is empty %}
+        <p class="kiosk-empty">{% trans %}kiosk.home.empty{% endtrans %}</p>
+    {% else %}
+        <nav class="kiosk-categories">
+            {% for row in categories %}
+                <a class="kiosk-category" href="{{ path('kiosk_category', {id: row.category.id}) }}"
+                   data-kiosk-category="{{ row.category.id }}">
+                    <span class="kiosk-category-name">{{ row.category.name }}</span>
+                    <span class="kiosk-category-count"><span class="kiosk-count">{{ row.count }}</span> {% trans %}kiosk.parts{% endtrans %}</span>
+                </a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+{% endblock %}

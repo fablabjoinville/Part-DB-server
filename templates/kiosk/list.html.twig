@@ -1,0 +1,29 @@
+{% extends 'kiosk/_layout.html.twig' %}
+
+{% block header %}
+    <a class="kiosk-btn kiosk-btn-back" href="{{ path('kiosk_home') }}">
+        <i class="fa-solid fa-arrow-left"></i> {% trans %}kiosk.back{% endtrans %}
+    </a>
+    {% include 'kiosk/_search_form.html.twig' with {query: query ?? ''} %}
+{% endblock %}
+
+{% block content %}
+    <h1 class="kiosk-list-title">
+        {% if title is not null %}
+            {{ title }}
+        {% else %}
+            {% trans with {'%query%': query} %}kiosk.search.results_for{% endtrans %}
+        {% endif %}
+        <span class="kiosk-list-count">({{ parts|length }})</span>
+    </h1>
+
+    {% if parts is empty %}
+        <p class="kiosk-empty">{% trans %}kiosk.list.empty{% endtrans %}</p>
+    {% else %}
+        <div class="kiosk-cards">
+            {% for part in parts %}
+                {% include 'kiosk/_card.html.twig' with {part: part} only %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

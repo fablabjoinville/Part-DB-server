@@ -1,0 +1,12 @@
+<form class="kiosk-search" action="{{ path('kiosk_search') }}" method="get" role="search"
+      data-kiosk--keyboard-target="form">
+    <input class="kiosk-search-input" type="search" name="q" value="{{ query|default('') }}"
+           inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+           placeholder="{% trans %}kiosk.search.placeholder{% endtrans %}"
+           aria-label="{% trans %}kiosk.search.placeholder{% endtrans %}"
+           data-kiosk--keyboard-target="input"
+           data-action="focus->kiosk--keyboard#open click->kiosk--keyboard#open">
+    <button class="kiosk-btn kiosk-btn-accent" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i> {% trans %}kiosk.search.submit{% endtrans %}
+    </button>
+</form>

@@ -1,0 +1,59 @@
+{% extends 'kiosk/_layout.html.twig' %}
+
+{% block title %}{{ part.name }}{% endblock %}
+
+{% block header %}
+    <a class="kiosk-btn kiosk-btn-back" href="{{ back_url }}">
+        <i class="fa-solid fa-arrow-left"></i> {% trans %}kiosk.back{% endtrans %}
+    </a>
+{% endblock %}
+
+{% block content %}
+    <article class="kiosk-part">
+        {% include 'kiosk/_image.html.twig' with {part: part, filter: 'thumbnail_md', class: 'kiosk-part-image'} only %}
+
+        <div class="kiosk-part-info">
+            <h1 class="kiosk-part-name">{{ part.name }}</h1>
+            {% if part.description is not empty %}
+                <p class="kiosk-part-description">{{ part.description|striptags|u.truncate(160, '…') }}</p>
+            {% endif %}
+
+            <ul class="kiosk-lots">
+                {% for lot in part.partLots %}
+                    <li class="kiosk-lot">
+                        <span class="kiosk-lot-location">
+                            <i class="fa-solid fa-box-archive"></i>
+                            {{ lot.storageLocation is not null ? lot.storageLocation.name : 'kiosk.location.none'|trans }}
+                            {% if lot in highlightable_lots %}
+                                <span class="kiosk-lit"><i class="fa-solid fa-lightbulb"></i> {% trans %}kiosk.location.lit{% endtrans %}</span>
+                            {% endif %}
+                        </span>
+                        <span class="kiosk-lot-amount">
+                            {% if lot.instockUnknown %}
+                                {% trans %}kiosk.stock.not_counted{% endtrans %}
+                            {% else %}
+                                {{ lot.amount|format_amount(part.partUnit) }}{% if part.partUnit is null %} {% trans %}kiosk.stock.units{% endtrans %}{% endif %}
+                            {% endif %}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p class="kiosk-part-total">{% include 'kiosk/_stock.html.twig' with {part: part} only %}</p>
+
+            {% if highlightable_lots is not empty %}
+                <button type="button" class="kiosk-btn kiosk-btn-highlight"
+                        data-controller="kiosk--highlight"
+                        data-kiosk--highlight-token-value="{{ csrf_token('kiosk_highlight') }}"
+                        data-kiosk--highlight-urls-value="{{ highlightable_lots|map(lot => path('kiosk_highlight', {id: part.id, lotId: lot.id}))|json_encode }}"
+                        data-action="kiosk--highlight#highlight">
+                    <i class="fa-solid fa-lightbulb"></i> {% trans %}kiosk.highlight.again{% endtrans %}
+                </button>
+            {% endif %}
+
+            {% block withdraw %}
+                {# Task 5: the withdraw form (− / + counter and the PEGUEI button) goes here. #}
+            {% endblock %}
+        </div>
+    </article>
+{% endblock %}

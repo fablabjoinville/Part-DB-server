@@ -1,0 +1,42 @@
+{# Kiosk layout: no navbar, no sidebar, no footer. Does not extend base.html.twig on purpose. #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|replace({'_': '-'}) }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#082c3b">
+    <title>{% block title %}{% trans %}kiosk.title{% endtrans %}{% endblock %}</title>
+
+    {# Fab Lab fonts (falls back to system fonts when offline) #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+
+    {{ encore_entry_link_tags('theme_fablab') }}
+    {{ encore_entry_link_tags('app') }}
+    {{ encore_entry_link_tags('kiosk') }}
+
+    {{ encore_entry_script_tags('app') }}
+    {{ encore_entry_script_tags('kiosk') }}
+</head>
+<body class="kiosk" data-turbo="false"
+      data-controller="kiosk--idle kiosk--keyboard"
+      data-kiosk--idle-home-url-value="{{ path('kiosk_home') }}"
+      data-kiosk--idle-timeout-value="60000"
+      data-kiosk--idle-is-home-value="{{ app.request.attributes.get('_route') == 'kiosk_home' ? 'true' : 'false' }}"
+      data-action="pointerdown@window->kiosk--idle#reset keydown@window->kiosk--idle#reset">
+
+<header class="kiosk-header">
+    <a class="kiosk-brand" href="{{ path('kiosk_home') }}">
+        <img src="{{ asset('img/logo_fablab_branca.svg') }}" alt="FabLab" height="40">
+    </a>
+    {% block header %}{% endblock %}
+</header>
+
+<main class="kiosk-main">
+    {% block content %}{% endblock %}
+</main>
+
+{% include 'kiosk/_keyboard.html.twig' %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+{# Master picture of the part, or the placeholder. Needs: part, filter #}
+{% set picture = part.masterPictureAttachment %}
+{% set picture_url = (picture is not null and picture.picture) ? attachment_thumbnail(picture, filter) : null %}
+<img class="{{ class|default('') }}" src="{{ picture_url ?? asset('img/part_placeholder.svg') }}"
+     alt="{% trans %}kiosk.image.alt{% endtrans %}" loading="lazy" draggable="false">

@@ -17372,5 +17372,119 @@ Servidor de autenticação da API da Buerklin:
         <target>Compartilhar visualizações com todos os usuários</target>
       </segment>
     </unit>
+    <unit id="kq476af" name="kiosk.title">
+      <segment state="translated">
+        <source>kiosk.title</source>
+        <target>Quiosque</target>
+      </segment>
+    </unit>
+    <unit id="kqd1b13" name="kiosk.home.prompt">
+      <segment state="translated">
+        <source>kiosk.home.prompt</source>
+        <target>O que você procura?</target>
+      </segment>
+    </unit>
+    <unit id="kq52752" name="kiosk.home.empty">
+      <segment state="translated">
+        <source>kiosk.home.empty</source>
+        <target>Nenhuma categoria tem peças ainda.</target>
+      </segment>
+    </unit>
+    <unit id="kqe2a4d" name="kiosk.parts">
+      <segment state="translated">
+        <source>kiosk.parts</source>
+        <target>peças</target>
+      </segment>
+    </unit>
+    <unit id="kqabfa5" name="kiosk.search.placeholder">
+      <segment state="translated">
+        <source>kiosk.search.placeholder</source>
+        <target>Peça ou valor (ex.: 4k7)</target>
+      </segment>
+    </unit>
+    <unit id="kq68666" name="kiosk.search.submit">
+      <segment state="translated">
+        <source>kiosk.search.submit</source>
+        <target>Buscar</target>
+      </segment>
+    </unit>
+    <unit id="kqe3746" name="kiosk.search.results_for">
+      <segment state="translated">
+        <source>kiosk.search.results_for</source>
+        <target>Resultados para “%query%”</target>
+      </segment>
+    </unit>
+    <unit id="kq877c0" name="kiosk.list.empty">
+      <segment state="translated">
+        <source>kiosk.list.empty</source>
+        <target>Nenhum resultado</target>
+      </segment>
+    </unit>
+    <unit id="kq57d5c" name="kiosk.back">
+      <segment state="translated">
+        <source>kiosk.back</source>
+        <target>Voltar</target>
+      </segment>
+    </unit>
+    <unit id="kqe1105" name="kiosk.stock.not_counted">
+      <segment state="translated">
+        <source>kiosk.stock.not_counted</source>
+        <target>Estoque ainda não contado</target>
+      </segment>
+    </unit>
+    <unit id="kqc4c62" name="kiosk.stock.units">
+      <segment state="translated">
+        <source>kiosk.stock.units</source>
+        <target>un.</target>
+      </segment>
+    </unit>
+    <unit id="kq5415c" name="kiosk.location.none">
+      <segment state="translated">
+        <source>kiosk.location.none</source>
+        <target>Sem local</target>
+      </segment>
+    </unit>
+    <unit id="kq654bb" name="kiosk.location.lit">
+      <segment state="translated">
+        <source>kiosk.location.lit</source>
+        <target>acesa</target>
+      </segment>
+    </unit>
+    <unit id="kq84937" name="kiosk.highlight.again">
+      <segment state="translated">
+        <source>kiosk.highlight.again</source>
+        <target>Acender de novo</target>
+      </segment>
+    </unit>
+    <unit id="kq49894" name="kiosk.image.alt">
+      <segment state="translated">
+        <source>kiosk.image.alt</source>
+        <target>Imagem da peça</target>
+      </segment>
+    </unit>
+    <unit id="kqef5d1" name="kiosk.keyboard.close">
+      <segment state="translated">
+        <source>kiosk.keyboard.close</source>
+        <target>Fechar</target>
+      </segment>
+    </unit>
+    <unit id="kq59bbf" name="kiosk.keyboard.clear">
+      <segment state="translated">
+        <source>kiosk.keyboard.clear</source>
+        <target>Limpar</target>
+      </segment>
+    </unit>
+    <unit id="kq7f90e" name="kiosk.keyboard.space">
+      <segment state="translated">
+        <source>kiosk.keyboard.space</source>
+        <target>Espaço</target>
+      </segment>
+    </unit>
+    <unit id="kq0d6c2" name="kiosk.keyboard.backspace">
+      <segment state="translated">
+        <source>kiosk.keyboard.backspace</source>
+        <target>Apagar</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

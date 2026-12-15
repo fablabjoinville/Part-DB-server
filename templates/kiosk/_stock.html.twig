@@ -1,0 +1,8 @@
+{# Total stock of the part, or "not counted" when there is no lot or a lot has an unknown amount. Needs: part #}
+{% if part.partLots is empty or part.amountUnknown %}
+    <span class="kiosk-stock kiosk-stock-unknown">{% trans %}kiosk.stock.not_counted{% endtrans %}</span>
+{% else %}
+    <span class="kiosk-stock {{ part.amountSum > 0 ? 'kiosk-stock-ok' : 'kiosk-stock-empty' }}">
+        {{ part.amountSum|format_amount(part.partUnit) }}{% if part.partUnit is null %} {% trans %}kiosk.stock.units{% endtrans %}{% endif %}
+    </span>
+{% endif %}
