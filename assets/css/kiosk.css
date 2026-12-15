@@ -12,7 +12,7 @@ body.kiosk {
     background: var(--flj-paper, #f5f3ee);
     color: var(--flj-navy-800, #082c3b);
     font-family: var(--flj-font-body, system-ui, sans-serif);
-    font-size: clamp(18px, 1.6vw, 24px);
+    font-size: clamp(17px, 0.45vw + 13.5px, 20px);
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
@@ -209,9 +209,16 @@ body.kiosk-keyboard-open .kiosk-main {
     gap: 12px;
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1300px) {
     .kiosk-cards {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Big monitors: three columns of compact cards (stock under the name) */
+@media (min-width: 1700px) {
+    .kiosk-cards {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -274,7 +281,8 @@ body.kiosk-keyboard-open .kiosk-main {
 
 .kiosk-part {
     display: grid;
-    grid-template-columns: minmax(240px, 40%) minmax(0, 1fr);
+    grid-template-columns: minmax(240px, min(40%, 520px)) minmax(0, 1fr);
+    max-width: 1500px;
     gap: calc(var(--kiosk-gap) * 1.5);
     align-items: start;
 }
@@ -402,6 +410,46 @@ body.kiosk-keyboard-open .kiosk-main {
     color: #fff;
 }
 
+/* ---------- part specifications ---------- */
+
+.kiosk-params {
+    width: 100%;
+    margin: 0 0 var(--kiosk-gap);
+    border-collapse: collapse;
+    font-size: .95em;
+}
+
+.kiosk-params th,
+.kiosk-params td {
+    padding: .35em .6em;
+    border-bottom: 1px solid var(--flj-navy-100, #dfe5e8);
+    text-align: left;
+    vertical-align: top;
+}
+
+.kiosk-params th {
+    width: 40%;
+    font-weight: 600;
+    color: var(--flj-navy-600, #2f4453);
+}
+
+.kiosk-params td {
+    font-family: var(--flj-font-mono, monospace);
+    font-weight: 700;
+}
+
+.kiosk-no-drawer {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    margin: 0 0 var(--kiosk-gap);
+    padding: .6em .8em;
+    border-left: 4px solid var(--flj-yellow-500, #f2b705);
+    background: var(--flj-yellow-100, #fdf1c7);
+    color: #5c4500;
+    font-weight: 600;
+}
+
 /* 1024x768 and similar: tighter layout */
 @media (max-width: 1100px) {
     .kiosk-prompt {
@@ -429,6 +477,30 @@ body.kiosk-keyboard-open .kiosk-main {
 
     .kiosk-card-image {
         grid-row: 1 / 3;
+    }
+}
+
+@media (min-width: 1300px) {
+    .kiosk-card {
+        grid-template-columns: 72px minmax(0, 1fr) auto;
+        min-height: 84px;
+    }
+
+    .kiosk-card-image {
+        width: 72px;
+        height: 72px;
+        grid-row: 1 / 3;
+    }
+
+    .kiosk-card .kiosk-stock {
+        grid-column: 2 / 4;
+        grid-row: 2;
+        font-size: .85em;
+    }
+
+    .kiosk-card-location {
+        grid-column: 3;
+        grid-row: 1;
     }
 }
 

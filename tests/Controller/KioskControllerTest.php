@@ -146,6 +146,27 @@ final class KioskControllerTest extends WebTestCase
         $this->assertSelectorTextContains('body', $notCounted);
     }
 
+    public function testPartPageShowsParameters(): void
+    {
+        $this->client->request('GET', '/pt_BR/quiosque/peca/'.$this->resistor->getID());
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('.kiosk-params', 'Resistência');
+        $this->assertSelectorTextContains('.kiosk-params', '4,7 kΩ');
+    }
+
+    public function testPartPageWithoutLocationSaysDrawerNotRegistered(): void
+    {
+        $this->client->request('GET', '/pt_BR/quiosque/peca/'.$this->bare->getID());
+
+        $this->assertResponseIsSuccessful();
+        $text = self::getContainer()->get(TranslatorInterface::class)
+            ->trans('kiosk.location.not_registered', [], 'messages', 'pt_BR');
+        $this->assertNotSame('kiosk.location.not_registered', $text);
+        $this->assertSelectorTextContains('body', $text);
+        $this->assertSelectorNotExists('.kiosk-params');
+    }
+
     public function testHighlightEndpointRequiresCsrfAndReturnsJson(): void
     {
         $lot = $this->resistor->getPartLots()->first();

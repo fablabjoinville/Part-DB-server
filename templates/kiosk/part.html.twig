@@ -10,12 +10,30 @@
 
 {% block content %}
     <article class="kiosk-part">
-        {% include 'kiosk/_image.html.twig' with {part: part, filter: 'thumbnail_md', class: 'kiosk-part-image'} only %}
+        {% include 'kiosk/_image.html.twig' with {part: part, filter: 'kiosk_lg', class: 'kiosk-part-image'} only %}
 
         <div class="kiosk-part-info">
             <h1 class="kiosk-part-name">{{ part.name }}</h1>
             {% if part.description is not empty %}
                 <p class="kiosk-part-description">{{ part.description|striptags|u.truncate(160, '…') }}</p>
+            {% endif %}
+
+            {% set params = part.parameters|filter(p => p.formattedValue is not empty) %}
+            {% if params is not empty %}
+                <table class="kiosk-params" aria-label="{% trans %}kiosk.params.title{% endtrans %}">
+                    {% for param in params %}
+                        <tr>
+                            <th scope="row">{{ param.name }}</th>
+                            <td>{{ param|kiosk_parameter(app.request.locale) }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+
+            {% if part.partLots|filter(l => l.storageLocation is not null) is empty %}
+                <p class="kiosk-no-drawer">
+                    <i class="fa-solid fa-box-open"></i> {% trans %}kiosk.location.not_registered{% endtrans %}
+                </p>
             {% endif %}
 
             <ul class="kiosk-lots">
