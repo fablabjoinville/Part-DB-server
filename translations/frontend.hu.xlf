@@ -55,5 +55,23 @@
         <target>Indítás!</target>
       </segment>
     </unit>
+    <unit id="Z28duH9" name="dialog.btn.ok">
+      <segment state="translated">
+        <source>dialog.btn.ok</source>
+        <target>OK</target>
+      </segment>
+    </unit>
+    <unit id="KZkbUfJ" name="dialog.btn.cancel">
+      <segment state="translated">
+        <source>dialog.btn.cancel</source>
+        <target>Mégse</target>
+      </segment>
+    </unit>
+    <unit id="WCJ5ZOn" name="dialog.btn.deny">
+      <segment state="translated">
+        <source>dialog.btn.deny</source>
+        <target>Nem</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

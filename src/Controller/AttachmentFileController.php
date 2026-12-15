@@ -32,7 +32,6 @@ use App\Services\Trees\NodesListBuilder;
 use App\Settings\BehaviorSettings\TableSettings;
 use App\Settings\SystemSettings\AttachmentsSettings;
 use Omines\DataTablesBundle\DataTableFactory;
-use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -78,6 +77,27 @@ class AttachmentFileController extends AbstractController
     }
 
     /**
+     * Show the attachment in an interactive 3D model viewer.
+     */
+    #[Route(path: '/attachment/{id}/3d', name: 'attachment_3d_viewer')]
+    public function modelViewer(Attachment $attachment): Response
+    {
+        $this->checkPermissions($attachment);
+
+        if (!$attachment->hasInternal()) {
+            throw $this->createNotFoundException('The file for this attachment is external and not stored locally!');
+        }
+
+        if (!$attachment->is3DModel()) {
+            throw $this->createNotFoundException('The file associated with this attachment is not a supported 3D model!');
+        }
+
+        return $this->render('attachments/model_viewer.html.twig', [
+            'attachment' => $attachment,
+        ]);
+    }
+
+    /**
      * Download the selected attachment.
      */
     #[Route(path: '/attachment/{id}/download', name: 'attachment_download')]
@@ -92,6 +112,8 @@ class AttachmentFileController extends AbstractController
 
         //Set header content disposition, so that the file will be downloaded
         $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $attachment->getFilename());
+
+        $this->setAttachmentCSPHeaders($response);
 
         return $response;
     }
@@ -111,6 +133,16 @@ class AttachmentFileController extends AbstractController
 
         //Set header content disposition, so that the file will be downloaded
         $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, $attachment->getFilename());
+
+        $this->setAttachmentCSPHeaders($response);
+
+        return $response;
+    }
+
+    private function setAttachmentCSPHeaders(Response $response): Response
+    {
+        //Set an CSP that disallow to run any scripts, styles or images from the attachment render page, as it is not used anywhere else for now and can be a security risk if used without proper precautions, so it should be opt-in
+        $response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; sandbox;");
 
         return $response;
     }

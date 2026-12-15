@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ru">
-  <file id="frontend.en">
+  <file id="frontend.ru">
     <unit id="eLrezdb" name="search.placeholder">
       <segment state="translated">
         <source>search.placeholder</source>
@@ -53,6 +53,24 @@
       <segment state="translated">
         <source>search.submit</source>
         <target>Поехали!</target>
+      </segment>
+    </unit>
+    <unit id="Z28duH9" name="dialog.btn.ok">
+      <segment state="translated">
+        <source>dialog.btn.ok</source>
+        <target>ОК</target>
+      </segment>
+    </unit>
+    <unit id="KZkbUfJ" name="dialog.btn.cancel">
+      <segment state="translated">
+        <source>dialog.btn.cancel</source>
+        <target>Отмена</target>
+      </segment>
+    </unit>
+    <unit id="WCJ5ZOn" name="dialog.btn.deny">
+      <segment state="translated">
+        <source>dialog.btn.deny</source>
+        <target>Нет</target>
       </segment>
     </unit>
   </file>

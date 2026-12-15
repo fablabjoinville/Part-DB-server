@@ -24,8 +24,13 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use App\Services\InfoProviderSystem\ProviderRegistry;
+use App\Services\InfoProviderSystem\Providers\AIDocumentProvider;
+use App\Services\InfoProviderSystem\Providers\AIWebProvider;
+use App\Services\InfoProviderSystem\Providers\GenericWebProvider;
 use App\Settings\AppSettings;
 use Jbtronics\SettingsBundle\Form\SettingsFormFactoryInterface;
+use App\Services\System\FrankenPHPServerRestarter;
 use Jbtronics\SettingsBundle\Manager\SettingsManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -37,11 +42,21 @@ use function Symfony\Component\Translation\t;
 
 class SettingsController extends AbstractController
 {
-    public function __construct(private readonly SettingsManagerInterface $settingsManager, private readonly SettingsFormFactoryInterface $settingsFormFactory)
+    /**
+     * The features, which depend on certain info providers. These are highlighted in the provider settings list.
+     * Maps provider keys to a list of features (with translation key of the label and the icon).
+     */
+    private const PROVIDER_FEATURES = [
+        GenericWebProvider::PROVIDER_KEY => [['label' => 'info_providers.from_url.title', 'icon' => 'fa-book-atlas']],
+        AIWebProvider::PROVIDER_KEY => [['label' => 'info_providers.from_url.title', 'icon' => 'fa-book-atlas']],
+        AIDocumentProvider::PROVIDER_KEY => [['label' => 'info_providers.from_file.title', 'icon' => 'fa-file-lines']],
+    ];
+
+    public function __construct(private readonly SettingsManagerInterface $settingsManager, private readonly SettingsFormFactoryInterface $settingsFormFactory, private readonly FrankenPHPServerRestarter $frankenPHPServerRestarter)
     {}
 
     #[Route("/settings", name: "system_settings")]
-    public function systemSettings(Request $request, TagAwareCacheInterface $cache): Response
+    public function systemSettings(Request $request, TagAwareCacheInterface $cache, ProviderRegistry $providerRegistry): Response
     {
         $this->denyAccessUnlessGranted('@config.change_system_settings');
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
@@ -50,7 +65,9 @@ class SettingsController extends AbstractController
         $settings = $this->settingsManager->createTemporaryCopy(AppSettings::class);
 
         //Create a form builder for the settings object
-        $builder = $this->settingsFormFactory->createSettingsFormBuilder($settings);
+        $builder = $this->settingsFormFactory->createSettingsFormBuilder($settings, formOptions: [
+            'warn_on_unsaved_changes' => true,
+        ]);
 
         //Add a submit button to the form
         $builder->add('submit', SubmitType::class, ['label' => 'save']);
@@ -64,6 +81,9 @@ class SettingsController extends AbstractController
             $this->settingsManager->mergeTemporaryCopy($settings);
             $this->settingsManager->save($settings);
 
+            //Some settings (e.g. enabled features) are evaluated on kernel boot, so restart the server worker to apply them
+            $this->frankenPHPServerRestarter->requestRestart();
+
             //It might be possible, that the tree settings have changed, so clear the cache
             $cache->invalidateTags(['tree_tools', 'tree_treeview', 'sidebar_tree_update', 'synonyms']);
 
@@ -76,7 +96,11 @@ class SettingsController extends AbstractController
 
         //Render the form
         return $this->render('settings/settings.html.twig', [
-            'form' => $form
+            'form' => $form,
+            //The info provider specific settings are edited on their own pages, so we only link them
+            'providers_with_settings' => array_filter($providerRegistry->getProviders(),
+                static fn($provider) => $provider->getProviderInfo()->settingsClass !== null),
+            'provider_features' => self::PROVIDER_FEATURES,
         ]);
     }
 }
