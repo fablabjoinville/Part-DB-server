@@ -1,0 +1,15 @@
+{# One result card. Needs: part #}
+{% set locations = [] %}
+{% for lot in part.partLots %}
+    {% if lot.storageLocation is not null and lot.storageLocation.name not in locations %}
+        {% set locations = locations|merge([lot.storageLocation.name]) %}
+    {% endif %}
+{% endfor %}
+<a class="kiosk-card" href="{{ path('kiosk_part', {id: part.id}) }}" data-kiosk-part="{{ part.id }}">
+    {% include 'kiosk/_image.html.twig' with {part: part, filter: 'thumbnail_sm', class: 'kiosk-card-image'} only %}
+    <span class="kiosk-card-name">{{ part.name }}</span>
+    <span class="kiosk-card-location">
+        {% if locations is empty %}{% trans %}kiosk.location.none{% endtrans %}{% else %}{{ locations|join(', ') }}{% endif %}
+    </span>
+    {% include 'kiosk/_stock.html.twig' with {part: part} only %}
+</a>

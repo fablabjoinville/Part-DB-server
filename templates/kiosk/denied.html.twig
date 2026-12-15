@@ -1,0 +1,11 @@
+{# Access denied on the kiosk: no login, nothing to do but call someone from the lab #}
+{% extends 'kiosk/_layout.html.twig' %}
+
+{% block title %}{% trans %}kiosk.denied.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="kiosk-empty" role="alert" data-kiosk-denied>
+        <p><i class="fa-solid fa-lock"></i> <strong>{% trans %}kiosk.denied.title{% endtrans %}</strong></p>
+        <p>{% trans %}kiosk.denied.text{% endtrans %}</p>
+    </div>
+{% endblock %}

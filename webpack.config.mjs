@@ -57,6 +57,7 @@ Encore
      */
     .addEntry('app', './assets/js/app.js')
     .addEntry('webauthn_tfa', './assets/js/webauthn_tfa.js')
+    .addEntry('kiosk', './assets/kiosk.js')
 
     //Configure to just output the zxing wasm file, without parsing it
     .addRule({

@@ -1,0 +1,8 @@
+{# Master picture of the part, or the placeholder. Needs: part, filter
+   The anonymous kiosk user cannot see private (secure) attachments, and an external-only picture would need the
+   internet: both show the placeholder instead of a broken image. #}
+{% set picture = part.masterPictureAttachment %}
+{% set picture_url = (picture is not null and picture.picture and picture.hasInternal and not picture.secure)
+    ? attachment_thumbnail(picture, filter) : null %}
+<img class="{{ class|default('') }}" src="{{ picture_url ?? asset('img/part_placeholder.svg') }}"
+     alt="{% trans %}kiosk.image.alt{% endtrans %}" loading="lazy" draggable="false">
