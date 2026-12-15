@@ -7,6 +7,7 @@ body.kiosk {
     --kiosk-touch: 56px;
     --kiosk-gap: clamp(12px, 1.6vw, 24px);
     margin: 0;
+    padding-top: 0; /* upstream layout.css reserves room for the fixed navbar; the kiosk has none */
     min-height: 100vh;
     background: var(--flj-paper, #f5f3ee);
     color: var(--flj-navy-800, #082c3b);
