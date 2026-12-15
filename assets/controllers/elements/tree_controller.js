@@ -19,8 +19,9 @@
 
 import {Controller} from "@hotwired/stimulus";
 
-import {BSTreeView, BSTreeViewNode, BS5Theme, FAIconTheme, EVENT_INITIALIZED} from "@jbtronics/bs-treeview";
+import {BSTreeView, BS5Theme, FAIconTheme, EVENT_INITIALIZED} from "@jbtronics/bs-treeview";
 import "@jbtronics/bs-treeview/styles/bs-treeview.css";
+import {prefetchLater, cancelPrefetch} from "../../helpers/turbo_prefetch";
 
 export default class extends Controller {
     static targets = [ "tree" ];
@@ -40,6 +41,11 @@ export default class extends Controller {
     _tree = null;
 
     _frame = "frame";
+
+    /** @type {BSTreeViewNode|null} */
+    _hoveredNode = null;
+
+    _prefetchListenersRegistered = false;
 
     connect() {
         const treeElement = this.treeTarget;
@@ -102,10 +108,23 @@ export default class extends Controller {
             onNodeSelected: (event) => {
                 const node = event.detail.node;
                 if (node.href) {
-                    window.Turbo.visit(node.href, {action: "advance", frame: this._frame});
+                    const url = node.href;
+                    // Turbo.visit with a frame target bypasses turbo:before-visit, so dispatch it
+                    // manually so that dirty-form guards can intercept it.
+                    const beforeVisitEvent = new CustomEvent('turbo:before-visit', {
+                        bubbles: true,
+                        cancelable: true,
+                        detail: { url, frame: this._frame },
+                    });
+                    document.dispatchEvent(beforeVisitEvent);
+                    if (!beforeVisitEvent.defaultPrevented) {
+                        window.Turbo.visit(url, {action: "advance", frame: this._frame});
+                    }
                 }
             },
         }, [BS5Theme, BS53Theme, FAIconTheme]);
+
+        this._registerPrefetchListeners();
 
         this.treeTarget.addEventListener(EVENT_INITIALIZED, (event) => {
             /** @type {BSTreeView} */
@@ -119,6 +138,41 @@ export default class extends Controller {
     }
 
 
+    /**
+     * Prefetch the target page of a node when hovering it, similar to what Turbo does for normal links.
+     * The tree nodes are no <a> elements, so Turbo's link prefetching does not work for them.
+     * @private
+     */
+    _registerPrefetchListeners()
+    {
+        //The listeners are delegated on the tree target element, which persists when the tree is reinitialized
+        if (this._prefetchListenersRegistered) {
+            return;
+        }
+        this._prefetchListenersRegistered = true;
+
+        this.treeTarget.addEventListener("mouseover", (event) => {
+            //_domToNode throws if the target is not inside a node (e.g. empty space of the tree)
+            const node = (this._tree && event.target.closest("li.list-group-item"))
+                ? this._tree._domToNode(event.target) : null;
+            if (node === this._hoveredNode) {
+                return;
+            }
+            this._hoveredNode = node;
+
+            if (node && node.href) {
+                prefetchLater(node.href, this._frame);
+            } else {
+                cancelPrefetch();
+            }
+        });
+
+        this.treeTarget.addEventListener("mouseleave", () => {
+            this._hoveredNode = null;
+            cancelPrefetch();
+        });
+    }
+
     _onContextMenu(event)
     {
         //Find the node that was clicked and open link in new tab
@@ -130,18 +184,29 @@ export default class extends Controller {
     }
 
     collapseAll() {
+        //These actions can be triggered (button click / search input) before the tree data has
+        //finished loading asynchronously, at which point this._tree is still null.
+        if (!this._isInitialized()) {
+            return;
+        }
         this._tree.collapseAll({silent: true});
     }
 
     expandAll() {
+        if (!this._isInitialized()) {
+            return;
+        }
         this._tree.expandAll({silent: true});
     }
 
     searchInput(event) {
+        if (!this._isInitialized()) {
+            return;
+        }
+
         const data = event.target.value;
         //Do nothing if no data was passed
 
-        const tree = this.treeTarget;
         this._tree.collapseAll({silent: true});
         this._tree.search(data);
 

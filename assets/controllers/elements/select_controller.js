@@ -21,6 +21,9 @@ import {Controller} from "@hotwired/stimulus";
 import "tom-select/dist/css/tom-select.bootstrap5.css";
 import '../../css/components/tom-select_extensions.css';
 import TomSelect from "tom-select";
+import TomSelect_form_reset_handler from '../../tomselect/form_reset_handler/form_reset_handler'
+
+TomSelect.define('form_reset_handler', TomSelect_form_reset_handler)
 
 export default class extends Controller {
 
@@ -44,7 +47,7 @@ export default class extends Controller {
         }
 
         let settings = {
-            plugins: ["clear_button"],
+            plugins: ["clear_button", "form_reset_handler"],
             allowEmptyOption: true,
             selectOnTab: true,
             maxOptions: null,
@@ -97,7 +100,7 @@ export default class extends Controller {
 
         }
 
-        return '<div>' + escape(data.text) + '</div>';
+        return '<div>' + this._renderImage(data, escape) + this._renderIcon(data, escape) + this._renderText(data, escape) + '</div>';
     }
 
     renderOption(data, escape) {
@@ -106,7 +109,39 @@ export default class extends Controller {
             return '<div>&nbsp;</div>';
         }
 
-        return '<div>' + escape(data.text) + '</div>';
+        let subtext = '';
+        if (data.subtext) {
+            subtext = ' <small class="text-muted">' + escape(data.subtext) + '</small>';
+        }
+
+        return '<div>' + this._renderImage(data, escape) + this._renderIcon(data, escape) + this._renderText(data, escape) + subtext + '</div>';
+    }
+
+    _renderText(data, escape) {
+        if (data.class) {
+            return '<span class="' + escape(data.class) + '">' + escape(data.text) + '</span>';
+        }
+        return escape(data.text);
+    }
+
+    /**
+     * Renders a small preview image, if the option has a data-image attribute
+     */
+    _renderImage(data, escape) {
+        if (!data.image) {
+            return '';
+        }
+        return '<img class="structural-entity-select-image" style="margin-right: 5px;" src="' + escape(data.image) + '" alt="">';
+    }
+
+    /**
+     * Renders a Font Awesome icon, if the option has a data-icon attribute containing FA classes
+     */
+    _renderIcon(data, escape) {
+        if (!data.icon) {
+            return '';
+        }
+        return '<i class="' + escape(data.icon) + ' me-1" style="width:1.25em;text-align:center;" aria-hidden="true"></i>';
     }
 
     disconnect() {
