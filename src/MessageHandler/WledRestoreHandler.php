@@ -20,7 +20,9 @@ final class WledRestoreHandler
     public function __invoke(WledRestoreMessage $message): void
     {
         try {
-            if ($message->expect !== null && !$this->segmentStillShows($message->host, $message->expect)) {
+            // ?? also covers messages serialized before $expect existed (unserialize leaves it uninitialized)
+            $expect = $message->expect ?? null;
+            if ($expect !== null && !$this->segmentStillShows($message->host, $expect)) {
                 return;
             }
             $response = $this->httpClient->request('POST', "http://{$message->host}/json/state", [

@@ -43,7 +43,7 @@ peça com lote numa gaveta `[Letra][Número]`.
   (`E35`) funcionam mesmo sem StorageLocation cadastrada.
 - Acender gaveta pela tela é **síncrono** (resposta imediata com sucesso/erro do WLED);
   o apagar continua via `WledRestoreMessage` com `DelayStamp` no worker.
-- Permissão: `IS_AUTHENTICATED_FULLY` + `@storelocations.read`. Sem permissão nova.
+- Permissão: `IS_AUTHENTICATED_REMEMBERED` (login lembrado vale; o anônimo do quiosque não) + `@storelocations.read`. Sem permissão nova.
 - Host: `rowConfig[linha].host` > `wledHost` das configurações.
 - Textos em pt_BR e en nos arquivos de tradução.
 

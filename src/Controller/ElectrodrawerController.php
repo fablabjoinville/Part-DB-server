@@ -17,7 +17,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * "Gaveteira" page: light drawers and rows of the Electrodrawer cabinet by hand and control the WLED panel.
- * Logged-in users only (never the anonymous kiosk user). All WLED calls go through WledClient on the server.
+ * Logged-in users only, remember-me included (never the anonymous kiosk user). All WLED calls go through WledClient on the server.
  */
 #[Route(path: '/gaveteira')]
 final class ElectrodrawerController extends AbstractController
@@ -37,12 +37,14 @@ final class ElectrodrawerController extends AbstractController
         $this->denyAccess();
 
         $grid = $gridBuilder->build();
+        // Unreachable WLED: do not wait for a second timeout
+        $state = $this->wled->state();
 
         return $this->render('tools/electrodrawer/electrodrawer.html.twig', [
             'grid' => $grid,
             'rowConfigInvalid' => $grid === [],
-            'state' => $this->wled->state(),
-            'presets' => $this->wled->presets(),
+            'state' => $state,
+            'presets' => $state === null ? [] : $this->wled->presets(),
             'host' => $this->wled->resolveHost(),
             'defaults' => [
                 'color' => strtoupper($settings->highlightColor),
@@ -127,7 +129,7 @@ final class ElectrodrawerController extends AbstractController
 
     private function denyAccess(): void
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_REMEMBERED');
         $this->denyAccessUnlessGranted('@storelocations.read');
     }
 

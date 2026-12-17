@@ -85,6 +85,13 @@ final class WledGeometryTest extends TestCase
         $this->assertEquals(new WledArea(3, 6, 0, 1, null), $this->geometry()->forLocation($loc));
     }
 
+    public function testForLocationManualOverrideClampedToMatrixWidth(): void
+    {
+        $loc = (new StorageLocation())->setName('Fita');
+        $loc->setWledLedStart(50)->setWledLedEnd(99);
+        $this->assertEquals(new WledArea(50, 60, 0, 1, null), $this->geometry()->forLocation($loc));
+    }
+
     public function testForLocationByName(): void
     {
         $loc = (new StorageLocation())->setName(' E35 ');

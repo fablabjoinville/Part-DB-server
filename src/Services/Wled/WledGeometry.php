@@ -84,7 +84,8 @@ final class WledGeometry
         $start = $location->getWledLedStart();
         $end = $location->getWledLedEnd();
         if ($start !== null && $end !== null && $end >= $start) {
-            return new WledArea($start, $end + 1, 0, 1, null);
+            // WLED clamps segments to the matrix width; clamp here too, so the restore recognizes the segment
+            return new WledArea($start, min($end + 1, self::MATRIX_WIDTH), 0, 1, null);
         }
 
         return $this->cell(trim($location->getName() ?? ''));

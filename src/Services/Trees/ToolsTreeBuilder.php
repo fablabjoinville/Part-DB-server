@@ -159,7 +159,7 @@ class ToolsTreeBuilder
                 $this->urlGenerator->generate('tools_component_image_generator')
             ))->setIcon('fa-treeview fa-fw fa-solid fa-palette');
         }
-        if ($this->security->isGranted('IS_AUTHENTICATED_FULLY') && $this->security->isGranted('@storelocations.read')) {
+        if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED') && $this->security->isGranted('@storelocations.read')) {
             $nodes[] = (new TreeViewNode(
                 $this->translator->trans('tree.tools.tools.electrodrawer'),
                 $this->urlGenerator->generate('electrodrawer_index')

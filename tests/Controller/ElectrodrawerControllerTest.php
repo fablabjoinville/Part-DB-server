@@ -67,8 +67,11 @@ final class FakeWledClient extends WledClient
         return $this->state;
     }
 
+    public int $presetsCalls = 0;
+
     public function presets(): array
     {
+        $this->presetsCalls++;
         return $this->presets;
     }
 }
@@ -146,6 +149,29 @@ final class ElectrodrawerControllerTest extends WebTestCase
         $this->page();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('body', $this->trans('electrodrawer.offline'));
+    }
+
+    public function testOfflinePageAsksWledOnlyOnce(): void
+    {
+        $this->wled->state = null;
+        $this->page();
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(0, $this->wled->presetsCalls);
+    }
+
+    public function testRememberedLoginIsEnough(): void
+    {
+        // Same as KernelBrowser::loginUser(), but with a remember-me token (user came back through the cookie)
+        $user = static::getContainer()->get('doctrine')->getManager()
+            ->getRepository(User::class)->findOneBy(['name' => 'admin']);
+        $token = new \Symfony\Component\Security\Core\Authentication\Token\RememberMeToken($user, 'main');
+        $session = static::getContainer()->get('session.factory')->createSession();
+        $session->set('_security_main', serialize($token));
+        $session->save();
+        $this->client->getCookieJar()->set(new \Symfony\Component\BrowserKit\Cookie($session->getName(), $session->getId()));
+
+        $this->client->request('GET', '/pt_BR/gaveteira');
+        $this->assertResponseIsSuccessful();
     }
 
     public function testLightCell(): void

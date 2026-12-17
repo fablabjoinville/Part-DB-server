@@ -150,6 +150,15 @@ final class WledClientTest extends TestCase
         $this->assertSame('http://h/json/state', $this->requests[0]['url']);
     }
 
+    public function testRestoreOfMessageQueuedByOldVersionStillClears(): void
+    {
+        // Serialized before $expect existed: unserialize() leaves the property uninitialized.
+        $old = unserialize('O:30:"App\\Message\\WledRestoreMessage":1:{s:4:"host";s:1:"h";}');
+        $handler = new WledRestoreHandler(new NullLogger(), $this->http(fn () => self::ok()));
+        $handler($old);
+        $this->assertSame(['POST'], array_column($this->requests, 'method'));
+    }
+
     public function testClearPowerBrightnessPreset(): void
     {
         $client = $this->client($this->http(fn () => self::ok()), $this->bus());
