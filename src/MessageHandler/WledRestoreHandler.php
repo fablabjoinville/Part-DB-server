@@ -20,6 +20,9 @@ final class WledRestoreHandler
     public function __invoke(WledRestoreMessage $message): void
     {
         try {
+            if ($message->expect !== null && !$this->segmentStillShows($message->host, $message->expect)) {
+                return;
+            }
             $response = $this->httpClient->request('POST', "http://{$message->host}/json/state", [
                 'json'    => ['seg' => [['id' => 1, 'on' => false]]],
                 'timeout' => 5,
@@ -31,5 +34,25 @@ final class WledRestoreHandler
                 'msg'  => $e->getMessage(),
             ]);
         }
+    }
+
+    /**
+     * WLED itself is the shared state: if segment 1 now covers another area, a newer highlight
+     * replaced ours and must keep running until its own restore.
+     */
+    private function segmentStillShows(string $host, array $expect): bool
+    {
+        $state = $this->httpClient->request('GET', "http://{$host}/json/state", ['timeout' => 5])->toArray();
+        foreach ($state['seg'] ?? [] as $seg) {
+            if (($seg['id'] ?? null) === 1) {
+                foreach (['start', 'stop', 'startY', 'stopY'] as $key) {
+                    if (($seg[$key] ?? null) !== $expect[$key]) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 }
