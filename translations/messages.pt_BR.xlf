@@ -17552,5 +17552,173 @@ Servidor de autenticação da API da Buerklin:
         <target>O quiosque não está liberado para isso. Peça ajuda à equipe do laboratório.</target>
       </segment>
     </unit>
+    <unit id="ed6963d8" name="electrodrawer.title">
+      <segment state="translated">
+        <source>electrodrawer.title</source>
+        <target>Gaveteira</target>
+      </segment>
+    </unit>
+    <unit id="ede55600" name="electrodrawer.segment">
+      <segment state="translated">
+        <source>electrodrawer.segment</source>
+        <target>segmento 1 ELECTRODRAWER</target>
+      </segment>
+    </unit>
+    <unit id="ed57fde6" name="electrodrawer.offline">
+      <segment state="translated">
+        <source>electrodrawer.offline</source>
+        <target>WLED fora do ar. A grade aparece, mas nenhum comando chega à gaveteira. Confira se o controlador está ligado na rede.</target>
+      </segment>
+    </unit>
+    <unit id="ed0477da" name="electrodrawer.row_config_invalid">
+      <segment state="translated">
+        <source>electrodrawer.row_config_invalid</source>
+        <target>O mapa de linhas do WLED está vazio ou inválido. Corrija em Configurações do sistema › Diversos › WLED.</target>
+      </segment>
+    </unit>
+    <unit id="ed3ae973" name="electrodrawer.panel">
+      <segment state="translated">
+        <source>electrodrawer.panel</source>
+        <target>Controle geral</target>
+      </segment>
+    </unit>
+    <unit id="edf42e33" name="electrodrawer.power.on">
+      <segment state="translated">
+        <source>electrodrawer.power.on</source>
+        <target>Painel ligado</target>
+      </segment>
+    </unit>
+    <unit id="edba255a" name="electrodrawer.power.off">
+      <segment state="translated">
+        <source>electrodrawer.power.off</source>
+        <target>Painel desligado</target>
+      </segment>
+    </unit>
+    <unit id="eda213dd" name="electrodrawer.brightness">
+      <segment state="translated">
+        <source>electrodrawer.brightness</source>
+        <target>Brilho</target>
+      </segment>
+    </unit>
+    <unit id="ed2320dd" name="electrodrawer.preset">
+      <segment state="translated">
+        <source>electrodrawer.preset</source>
+        <target>Preset do painel</target>
+      </segment>
+    </unit>
+    <unit id="ed343fe5" name="electrodrawer.clear">
+      <segment state="translated">
+        <source>electrodrawer.clear</source>
+        <target>Apagar destaque</target>
+      </segment>
+    </unit>
+    <unit id="ed61309f" name="electrodrawer.drawers">
+      <segment state="translated">
+        <source>electrodrawer.drawers</source>
+        <target>Gavetas</target>
+      </segment>
+    </unit>
+    <unit id="ed0cca33" name="electrodrawer.color">
+      <segment state="translated">
+        <source>electrodrawer.color</source>
+        <target>Cor</target>
+      </segment>
+    </unit>
+    <unit id="ed95de4a" name="electrodrawer.effect">
+      <segment state="translated">
+        <source>electrodrawer.effect</source>
+        <target>Efeito</target>
+      </segment>
+    </unit>
+    <unit id="ed812de4" name="electrodrawer.effect.solid">
+      <segment state="translated">
+        <source>electrodrawer.effect.solid</source>
+        <target>Sólido</target>
+      </segment>
+    </unit>
+    <unit id="edeb6c22" name="electrodrawer.effect.blink">
+      <segment state="translated">
+        <source>electrodrawer.effect.blink</source>
+        <target>Piscar</target>
+      </segment>
+    </unit>
+    <unit id="ed1bd0d3" name="electrodrawer.effect.breathe">
+      <segment state="translated">
+        <source>electrodrawer.effect.breathe</source>
+        <target>Respirar</target>
+      </segment>
+    </unit>
+    <unit id="edb265fe" name="electrodrawer.effect.wipe">
+      <segment state="translated">
+        <source>electrodrawer.effect.wipe</source>
+        <target>Varredura</target>
+      </segment>
+    </unit>
+    <unit id="ed2a393b" name="electrodrawer.duration">
+      <segment state="translated">
+        <source>electrodrawer.duration</source>
+        <target>Apaga em</target>
+      </segment>
+    </unit>
+    <unit id="ed9f29f3" name="electrodrawer.legend.registered">
+      <segment state="translated">
+        <source>electrodrawer.legend.registered</source>
+        <target>cadastrada</target>
+      </segment>
+    </unit>
+    <unit id="edfbb205" name="electrodrawer.legend.unregistered">
+      <segment state="translated">
+        <source>electrodrawer.legend.unregistered</source>
+        <target>sem cadastro</target>
+      </segment>
+    </unit>
+    <unit id="edb32003" name="electrodrawer.legend.parts">
+      <segment state="translated">
+        <source>electrodrawer.legend.parts</source>
+        <target>tem peças</target>
+      </segment>
+    </unit>
+    <unit id="ed145155" name="electrodrawer.light_row">
+      <segment state="translated">
+        <source>electrodrawer.light_row</source>
+        <target>Acender a linha %row% inteira</target>
+      </segment>
+    </unit>
+    <unit id="ed1c6063" name="electrodrawer.parts_count">
+      <segment state="translated">
+        <source>electrodrawer.parts_count</source>
+        <target>%count% peças</target>
+      </segment>
+    </unit>
+    <unit id="ed2344f8" name="electrodrawer.help">
+      <segment state="translated">
+        <source>electrodrawer.help</source>
+        <target>Toque numa gaveta para acender. Toque na letra para acender a linha inteira.</target>
+      </segment>
+    </unit>
+    <unit id="edcb888f" name="electrodrawer.error.wled">
+      <segment state="translated">
+        <source>electrodrawer.error.wled</source>
+        <target>O WLED não respondeu. Confira se o controlador está ligado.</target>
+      </segment>
+    </unit>
+    <unit id="ed1a9111" name="electrodrawer.error.no_host">
+      <segment state="translated">
+        <source>electrodrawer.error.no_host</source>
+        <target>Nenhum endereço de WLED configurado. Defina em Configurações do sistema › Diversos › WLED.</target>
+      </segment>
+    </unit>
+    <unit id="ed7253ff" name="electrodrawer.error.invalid">
+      <segment state="translated">
+        <source>electrodrawer.error.invalid</source>
+        <target>Valor inválido.</target>
+      </segment>
+    </unit>
+    <unit id="edc6b9c3" name="tree.tools.tools.electrodrawer">
+      <segment state="translated">
+        <source>tree.tools.tools.electrodrawer</source>
+        <target>Gaveteira</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

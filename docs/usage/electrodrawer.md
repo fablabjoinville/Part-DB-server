@@ -8,7 +8,7 @@ Electrodrawer integrates a WLED-controlled LED matrix with PartDB storage locati
 PartDB (parts.fablabjoinville.com.br)
   └─ Symfony Messenger worker
         └─ WledHighlightHandler
-              └─ HTTP POST → WLED device (192.168.1.37/json/state)
+              └─ WledClient → HTTP POST → WLED device (192.168.1.33/json/state)
 ```
 
 WLED is controlled via its **JSON HTTP API** directly from the VPS over the local LAN. No MQTT broker is involved in the highlight path (the Mosquitto broker and Home Assistant remain available for other automation projects).
@@ -26,7 +26,7 @@ The current cabinet has 6 rows (A–F) arranged on a 2D LED matrix:
 | B   | 4           | 2                      | Two drawers tall |
 | A   | 5           | 5                      | Five drawers tall |
 
-WLED panel: 60×6 matrix. Segment 0 is a frozen black base layer; segment 1 ("ELECTRODRAWER") is the active highlight segment.
+WLED panel: 60×6 matrix (WLED 16.0.0 in the lab). Segment 0 ("FABLAB") is the base layer and shows the scrolling text of the active preset; segment 1 ("ELECTRODRAWER") is the highlight segment, drawn on top of it.
 
 ## Naming Convention
 
@@ -47,7 +47,7 @@ Locations that do not follow this pattern will not highlight unless **Manual LED
 | Highlight Color | RGB hex color for highlighting (default `#FF6600`) |
 | Highlight Duration | Duration in minutes (default `2`) |
 | Effect ID | WLED effect index (0 = solid, 65 = Fireworks). See [WLED effects list](https://kno.wled.ge/features/effects/) |
-| Default WLED Host | Fallback IP/hostname when no host is set on the storage location (default `192.168.1.37`) |
+| Default WLED Host | Fallback IP/hostname when no host is set on the storage location (empty by default; the lab uses `192.168.1.33`) |
 | Row Configuration (JSON) | Maps row letters to WLED matrix parameters (see below) |
 
 ### Row Configuration JSON format
@@ -85,12 +85,25 @@ When adding a new module for rows G–L above the existing cabinet:
 
 The **manual override** (`LED Start` + `LED End`) takes priority over the name-based auto-detection. It uses y=0, height=1 and is intended for non-standard layouts or legacy configurations.
 
+## Drawer cabinet page (Tools → Gaveteira)
+
+`/{locale}/gaveteira` lets logged-in users (with read access to storage locations) control the cabinet by hand. The anonymous kiosk user never has access.
+
+- The drawer grid is drawn from the Row Configuration: one row per letter, `60 / perDrawer` drawers per row (F–C: 60, B: 30, A: 12). A registered drawer (a storage location named like `E05` or `E5`) is drawn light; a drawer with parts shows an orange dot.
+- Tapping a drawer lights it; tapping the row letter lights the whole row. Color, effect and duration are chosen on the page (defaults come from the WLED settings). The highlight switches off after the duration, like a part highlight.
+- The top bar switches the whole panel on or off, sets the brightness, applies a WLED preset (read from `/presets.json`) and clears the highlight (segment 1 off).
+- Every command goes through the Part-DB server (`WledClient`); the browser never talks to WLED. If WLED does not answer, the page still opens (2 s timeout) with a warning, and each command shows an error instead of failing.
+
+### Overlapping highlights
+
+Each highlight schedules its own switch-off. Before switching segment 1 off, the worker reads the WLED state: if segment 1 now shows another drawer (a newer highlight), it is left alone. Re-lighting the *same* drawer does not extend the time: it goes off at the first timer.
+
 ## Troubleshooting
 
 **Drawer doesn't light up:**
 1. Check the storage location name follows `[Letter][Number]` format exactly (no spaces, no extra characters)
 2. Confirm the row letter exists in the Row Configuration JSON
-3. Verify the WLED device is reachable: `curl http://192.168.1.37/json/state`
+3. Verify the WLED device is reachable: `curl http://192.168.1.33/json/state`
 4. Check worker logs: `docker compose logs -f partdb-worker` — look for `Cannot resolve WLED segment` or `WLED HTTP request failed`
 
 **Wrong drawer lights up:**

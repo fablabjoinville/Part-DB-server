@@ -1,0 +1,118 @@
+{% extends "main_card.html.twig" %}
+
+{% block title %}{% trans %}electrodrawer.title{% endtrans %}{% endblock %}
+
+{% block card_title %}
+    <i class="fas fa-lightbulb"></i> {% trans %}electrodrawer.title{% endtrans %}
+{% endblock %}
+
+{% block card_content %}
+<div class="electrodrawer" {{ stimulus_controller('pages/electrodrawer', {
+        token: csrf_token('electrodrawer'),
+        lightUrl: path('electrodrawer_light'),
+        clearUrl: path('electrodrawer_clear'),
+        powerUrl: path('electrodrawer_power'),
+        brightnessUrl: path('electrodrawer_brightness'),
+        presetUrl: path('electrodrawer_preset'),
+        poweredOn: state is not null ? state.on : true,
+        labelOn: 'electrodrawer.power.on' | trans,
+        labelOff: 'electrodrawer.power.off' | trans,
+        errorText: 'electrodrawer.error.wled' | trans,
+    }) }}>
+
+    <p class="text-muted small font-monospace mb-3">
+        WLED {{ host ?? '—' }} · {% trans %}electrodrawer.segment{% endtrans %}
+    </p>
+
+    <div class="alert alert-danger {{ state is null ? '' : 'd-none' }}" role="alert" data-pages--electrodrawer-target="alert">
+        <span data-pages--electrodrawer-target="alertText">{% trans %}electrodrawer.offline{% endtrans %}</span>
+    </div>
+
+    {% if rowConfigInvalid %}
+        <div class="alert alert-warning" role="alert">{% trans %}electrodrawer.row_config_invalid{% endtrans %}</div>
+    {% endif %}
+
+    <section class="electrodrawer-panel d-flex flex-wrap align-items-center gap-3 mb-4" aria-label="{% trans %}electrodrawer.panel{% endtrans %}">
+        <button type="button" class="btn {{ state is null or state.on ? 'btn-primary' : 'btn-outline-primary' }} electrodrawer-touch"
+                aria-pressed="{{ state is null or state.on ? 'true' : 'false' }}"
+                data-pages--electrodrawer-target="power" data-action="pages--electrodrawer#togglePower">
+            <i class="fas fa-power-off"></i>
+            <span data-pages--electrodrawer-target="powerLabel">{{ (state is null or state.on ? 'electrodrawer.power.on' : 'electrodrawer.power.off') | trans }}</span>
+        </button>
+        <label class="d-flex align-items-center gap-2 fw-semibold mb-0">
+            {% trans %}electrodrawer.brightness{% endtrans %}
+            <input type="range" class="form-range electrodrawer-range" min="0" max="255" name="bri"
+                   value="{{ state.bri ?? 128 }}" data-action="change->pages--electrodrawer#brightness">
+        </label>
+        <label class="d-flex align-items-center gap-2 fw-semibold mb-0">
+            {% trans %}electrodrawer.preset{% endtrans %}
+            <select class="form-select electrodrawer-touch w-auto" name="preset" data-action="change->pages--electrodrawer#preset" {{ presets is empty ? 'disabled' }}>
+                <option value="">—</option>
+                {% for id, name in presets %}
+                    <option value="{{ id }}" {{ state is not null and state.ps == id ? 'selected' }}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="button" class="btn btn-outline-danger electrodrawer-touch ms-auto" data-action="pages--electrodrawer#clear">
+            {% trans %}electrodrawer.clear{% endtrans %}
+        </button>
+    </section>
+
+    <section aria-label="{% trans %}electrodrawer.drawers{% endtrans %}">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <label class="d-flex align-items-center gap-2 fw-semibold mb-0">
+                {% trans %}electrodrawer.color{% endtrans %}
+                <input type="color" class="form-control form-control-color" name="color" value="{{ defaults.color }}" data-pages--electrodrawer-target="color">
+            </label>
+            <label class="d-flex align-items-center gap-2 fw-semibold mb-0">
+                {% trans %}electrodrawer.effect{% endtrans %}
+                <select class="form-select w-auto" name="effect" data-pages--electrodrawer-target="effect">
+                    {% for id, key in {0: 'solid', 1: 'blink', 2: 'breathe', 3: 'wipe'} %}
+                        <option value="{{ id }}" {{ defaults.effect == id ? 'selected' }}>{{ ('electrodrawer.effect.' ~ key) | trans }}</option>
+                    {% endfor %}
+                    {% if defaults.effect > 3 %}
+                        <option value="{{ defaults.effect }}" selected>#{{ defaults.effect }}</option>
+                    {% endif %}
+                </select>
+            </label>
+            <label class="d-flex align-items-center gap-2 fw-semibold mb-0">
+                {% trans %}electrodrawer.duration{% endtrans %}
+                <input type="number" class="form-control w-auto" min="1" max="255" name="duration" value="{{ defaults.duration }}" data-pages--electrodrawer-target="duration"> s
+            </label>
+            <div class="d-flex align-items-center gap-3 small text-muted ms-auto">
+                <span><span class="electrodrawer-legend is-registered"></span> {% trans %}electrodrawer.legend.registered{% endtrans %}</span>
+                <span><span class="electrodrawer-legend"></span> {% trans %}electrodrawer.legend.unregistered{% endtrans %}</span>
+                <span><span class="electrodrawer-dot"></span> {% trans %}electrodrawer.legend.parts{% endtrans %}</span>
+            </div>
+        </div>
+
+        <div class="electrodrawer-grid-wrap">
+            <div class="electrodrawer-grid">
+                {% for row in grid %}
+                    <div class="electrodrawer-row" data-electrodrawer-row="{{ row.letter }}">
+                        <button type="button" class="electrodrawer-letter" data-target-name="{{ row.letter }}"
+                                data-action="pages--electrodrawer#light"
+                                aria-label="{{ 'electrodrawer.light_row' | trans({'%row%': row.letter}) }}">{{ row.letter }}</button>
+                        <div class="electrodrawer-cells" style="grid-template-columns: repeat({{ row.cells | length }}, minmax(0, 1fr))">
+                            {% for cell in row.cells %}
+                                <button type="button"
+                                        class="electrodrawer-cell {{ cell.locationId ? 'is-registered' }}"
+                                        data-target-name="{{ cell.name }}"
+                                        data-action="pages--electrodrawer#light"
+                                        title="{{ cell.name }}{{ cell.parts > 0 ? ' · ' ~ ('electrodrawer.parts_count' | trans({'%count%': cell.parts})) }}"
+                                        aria-label="{{ cell.name }}">
+                                    {% if cell.parts > 0 %}<span class="electrodrawer-dot"></span>{% endif %}
+                                    {% if row.perDrawer > 1 or loop.first or loop.index % 5 == 0 %}
+                                        <span class="electrodrawer-num">{{ row.perDrawer > 1 ? cell.name : loop.index }}</span>
+                                    {% endif %}
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <p class="text-muted mt-2 mb-0">{% trans %}electrodrawer.help{% endtrans %}</p>
+    </section>
+</div>
+{% endblock %}
